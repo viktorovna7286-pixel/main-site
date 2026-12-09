@@ -1677,18 +1677,119 @@
         .works-card--compact .works-caption { padding: 0.5rem 1.25rem 1.5rem; font-size: 0.9rem; line-height: 1.7; }
         .works-card--compact .works-caption strong { font-size: 1rem; margin-bottom: 0.5rem; }
         .works-card--compact .works-photo-hint { margin-top: 0.75rem; font-size: 0.8rem; }
-        .works-galleries { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1rem; }
-        .works-showcase { margin: 0; padding: clamp(0.75rem, 2vw, 1.25rem); background: #161616; overflow: visible; }
-        .works-showcase-heading h3 { font-size: clamp(1.15rem, 2vw, 1.5rem); }
-        .works-showcase-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
-        .works-showcase-grid img { aspect-ratio: 4 / 3; border-radius: 0.5rem; }
-        .works-showcase-grid img[hidden] { display: none; }
-        .works-showcase-more { display: flex; gap: 0.5rem; align-items: center; justify-content: center; width: 100%; padding: 0.55rem; margin: 0.65rem 0; background: #161616; border: 1px solid #63532b; border-radius: 0.5rem; color: #e8c96b; font-weight: 600; }
-        .works-showcase-more[aria-expanded="true"] { position: sticky; top: var(--works-header-offset, 6rem); z-index: 2; }
-        .works-showcase-more:hover { background: #282315; }
-        .works-showcase-more:focus-visible { outline: 2px solid #e8c96b; outline-offset: 3px; }
+        #works { margin: 0; padding: clamp(3.5rem, 6vw, 6rem) 0; background: #1a1a1a; }
+        .works-heading {
+            box-sizing: border-box;
+            width: min(100%, 96rem);
+            margin: 0 auto;
+            padding: 0 clamp(1rem, 2vw, 1.5rem);
+        }
+        .works-heading .section-title {
+            margin: 0 0 1.75rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.075em;
+        }
+        .works-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .works-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+            padding: 0.25rem;
+            border: 1px solid #423822;
+            border-radius: 0.75rem;
+            background: #191713;
+        }
+        .works-filter, .works-all {
+            padding: 0.55rem 0.85rem;
+            border: 1px solid transparent;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            background: transparent;
+            color: #e7e2d7;
+            cursor: pointer;
+        }
+        .works-filter[aria-pressed="true"], .works-all:hover {
+            color: #f0d17a;
+            border-color: #67542e;
+            background: #2b2417;
+        }
+        .works-all { border-color: #67542e; color: #f0d17a; }
+        .works-arc {
+            display: flex;
+            gap: 0.625rem;
+            height: clamp(300px, 32vw, 470px);
+            overflow-x: auto;
+            scrollbar-width: none;
+            scroll-snap-type: x mandatory;
+            overscroll-behavior-x: contain;
+            clip-path: polygon(
+                0 0, 5% 2%, 10% 3.8%, 20% 6.7%, 30% 8.8%, 40% 10.1%, 50% 10.5%,
+                60% 10.1%, 70% 8.8%, 80% 6.7%, 90% 3.8%, 95% 2%, 100% 0,
+                100% 100%, 95% 98%, 90% 96.2%, 80% 93.3%, 70% 91.2%, 60% 89.9%,
+                50% 89.5%, 40% 89.9%, 30% 91.2%, 20% 93.3%, 10% 96.2%, 5% 98%, 0 100%
+            );
+            cursor: grab;
+        }
+        .works-arc[hidden] { display: none; }
+        .works-arc::-webkit-scrollbar { display: none; }
+        .works-arc.is-dragging { scroll-snap-type: none; cursor: grabbing; }
+        .works-arc-photo {
+            flex: 0 0 clamp(195px, 22vw, 350px);
+            min-width: 0;
+            padding: 0;
+            border: 0;
+            scroll-snap-align: center;
+            cursor: inherit;
+            user-select: none;
+            background: #25221c;
+        }
+        .works-arc-photo img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 36%;
+            pointer-events: none;
+        }
+        .works-arc-controls {
+            display: grid;
+            grid-template-columns: 44px minmax(0, 19rem) 44px;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding-top: 1rem;
+            text-align: center;
+        }
+        .works-arc-arrow {
+            width: 44px;
+            height: 44px;
+            border: 1px solid #67542e;
+            border-radius: 50%;
+            color: #f0d17a;
+            background: #221e16;
+        }
+        .works-arc-arrow:disabled { opacity: 0.4; cursor: default; }
+        .works-arc-count { color: #f0d17a; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+        .works-arc-caption { margin: 0.2rem 0 0; font-size: 0.9rem; }
+        .works-arc-hint { margin: 0.75rem 1rem 0; text-align: center; color: #b6b0a5; font-size: 0.8rem; }
+        .works-filter:focus-visible, .works-all:focus-visible, .works-arc-arrow:focus-visible {
+            outline: 2px solid #e8c96b;
+            outline-offset: 3px;
+        }
+        .works-arc-photo:focus-visible { outline: 2px solid #e8c96b; outline-offset: -4px; z-index: 1; }
         @media (max-width: 639px) {
-            .works-galleries { grid-template-columns: 1fr; }
+            .works-arc { gap: 0.45rem; height: clamp(245px, 73vw, 350px); }
+            .works-arc-photo { flex-basis: 57vw; }
+            .works-toolbar { justify-content: center; }
         }
 
         h1, h2, h3, h4, h5, h6 { font-family: 'Unbounded', sans-serif !important; font-style: normal; }
@@ -2072,107 +2173,115 @@
     </section>
 
     <!-- ГАЛЕРЕЯ РАБОТ -->
-    <section id="works" class="py-14 sm:py-20 md:py-24 bg-[#1a1a1a]">
-        <div class="container mx-auto px-4 sm:px-6">
-            <h2 class="section-title text-center mb-6 sm:mb-8 uppercase tracking-widest px-2">
+    <section id="works">
+        <div class="works-heading">
+            <h2 class="section-title">
                 Наши <span class="text-gold-gradient font-title-strong">работы</span>
             </h2>
             <p class="works-intro font-description px-2">
                 От первых трасс до готовой системы. Посмотрите, как выглядят наши работы на реальных объектах в Сочи.
             </p>
-            <div class="works-galleries">
-                <figure class="works-card works-showcase" id="indoor-works">
-                    <figcaption class="works-showcase-heading"><h3>Внутренние блоки</h3></figcaption>
-                    <button type="button" class="works-showcase-more" aria-expanded="false" aria-controls="indoor-works-photos" data-showcase-more>Показать все фото <span aria-hidden="true">↓</span></button>
-                    <div class="works-showcase-grid" id="indoor-works-photos">
-                        <img src="assets/cases/indoor/indoor-1518.webp" alt="Daikin на стене с растительным рисунком" loading="lazy" data-lightbox="assets/cases/indoor/indoor-1518.webp" />
-                        <img src="assets/cases/indoor/indoor-0241.webp" alt="Carrera рядом с окном и зеркальной панелью" loading="lazy" data-lightbox="assets/cases/indoor/indoor-0241.webp" />
-                        <img src="assets/cases/indoor/indoor-0279.webp" alt="Чёрный внутренний блок Haier" loading="lazy" data-lightbox="assets/cases/indoor/indoor-0279.webp" />
-                        <img src="assets/cases/indoor/indoor-3312.webp" alt="Ballu на стене с молдингами" loading="lazy" data-lightbox="assets/cases/indoor/indoor-3312.webp" />
-                        <img src="assets/cases/indoor/indoor-1081.webp" alt="Золотистый Hisense над дверным проёмом" loading="lazy" data-lightbox="assets/cases/indoor/indoor-1081.webp" hidden />
-                        <img src="assets/cases/indoor/indoor-3211.webp" alt="Centek на фактурной серой стене" loading="lazy" data-lightbox="assets/cases/indoor/indoor-3211.webp" hidden />
-                        <img src="assets/cases/indoor/indoor-2940.webp" alt="Electrolux рядом с окном и трековым светильником" loading="lazy" data-lightbox="assets/cases/indoor/indoor-2940.webp" hidden />
-                        <img src="assets/cases/indoor/indoor-a85d8b13-08fa-4886-b105-41633db76253.webp" alt="Kentatsu рядом с подвесным светильником" loading="lazy" data-lightbox="assets/cases/indoor/indoor-a85d8b13-08fa-4886-b105-41633db76253.webp" hidden />
-                        <img src="assets/cases/indoor/indoor-3250.webp" alt="Монтаж внутреннего блока — фото 95" loading="lazy" data-lightbox="assets/cases/indoor/indoor-3250.webp" hidden />
-                        <img src="assets/cases/indoor/indoor-3300.webp" alt="Монтаж внутреннего блока — фото 96" loading="lazy" data-lightbox="assets/cases/indoor/indoor-3300.webp" hidden />
-                        <img src="assets/cases/indoor/indoor-3309.webp" alt="Монтаж внутреннего блока — фото 97" loading="lazy" data-lightbox="assets/cases/indoor/indoor-3309.webp" hidden />
-                        <img src="assets/cases/indoor/indoor-3409.webp" alt="Монтаж внутреннего блока — фото 99" loading="lazy" data-lightbox="assets/cases/indoor/indoor-3409.webp" hidden />
-                        <img src="assets/cases/indoor/indoor-0df28e44-153c-43fa-8d28-ed1ecf4e39e7.webp" alt="Монтаж внутреннего блока — фото 9" loading="lazy" data-lightbox="assets/cases/indoor/indoor-0df28e44-153c-43fa-8d28-ed1ecf4e39e7.webp" hidden />
-                        <img src="assets/cases/indoor/indoor-937d9055-279c-40e1-bc31-3094d6ab7dc9.webp" alt="Монтаж внутреннего блока — фото 14" loading="lazy" data-lightbox="assets/cases/indoor/indoor-937d9055-279c-40e1-bc31-3094d6ab7dc9.webp" hidden />
-                        <img src="assets/cases/indoor/indoor-camphoto_758783491.webp" alt="Монтаж внутреннего блока — фото 18" loading="lazy" data-lightbox="assets/cases/indoor/indoor-camphoto_758783491.webp" hidden />
-                        <img src="assets/cases/indoor/indoor-0127.webp" alt="Монтаж внутреннего блока — фото 20" loading="lazy" data-lightbox="assets/cases/indoor/indoor-0127.webp" hidden />
-                        <img src="assets/cases/indoor/indoor-0133.webp" alt="Монтаж внутреннего блока — фото 21" loading="lazy" data-lightbox="assets/cases/indoor/indoor-0133.webp" hidden />
-                        <img src="assets/cases/indoor/indoor-0258.webp" alt="Монтаж внутреннего блока — фото 24" loading="lazy" data-lightbox="assets/cases/indoor/indoor-0258.webp" hidden />
-                        <img src="assets/cases/indoor/indoor-0262.webp" alt="Монтаж внутреннего блока — фото 26" loading="lazy" data-lightbox="assets/cases/indoor/indoor-0262.webp" hidden />
-                        <img src="assets/cases/indoor/indoor-0520.webp" alt="Монтаж внутреннего блока — фото 28" loading="lazy" data-lightbox="assets/cases/indoor/indoor-0520.webp" hidden />
-                        <img src="assets/cases/indoor/indoor-1029.webp" alt="Монтаж внутреннего блока — фото 33" loading="lazy" data-lightbox="assets/cases/indoor/indoor-1029.webp" hidden />
-                        <img src="assets/cases/indoor/indoor-1030.webp" alt="Монтаж внутреннего блока — фото 34" loading="lazy" data-lightbox="assets/cases/indoor/indoor-1030.webp" hidden />
-                        <img src="assets/cases/indoor/indoor-1075.webp" alt="Монтаж внутреннего блока — фото 38" loading="lazy" data-lightbox="assets/cases/indoor/indoor-1075.webp" hidden />
-                        <img src="assets/cases/indoor/indoor-1166.webp" alt="Монтаж внутреннего блока — фото 40" loading="lazy" data-lightbox="assets/cases/indoor/indoor-1166.webp" hidden />
-                        <img src="assets/cases/indoor/indoor-1172.webp" alt="Монтаж внутреннего блока — фото 42" loading="lazy" data-lightbox="assets/cases/indoor/indoor-1172.webp" hidden />
-                        <img src="assets/cases/indoor/indoor-1308.webp" alt="Монтаж внутреннего блока — фото 45" loading="lazy" data-lightbox="assets/cases/indoor/indoor-1308.webp" hidden />
-                        <img src="assets/cases/indoor/indoor-1311.webp" alt="Монтаж внутреннего блока — фото 47" loading="lazy" data-lightbox="assets/cases/indoor/indoor-1311.webp" hidden />
-                        <img src="assets/cases/indoor/indoor-1419.webp" alt="Монтаж внутреннего блока — фото 50" loading="lazy" data-lightbox="assets/cases/indoor/indoor-1419.webp" hidden />
-                        <img src="assets/cases/indoor/indoor-1469.webp" alt="Монтаж внутреннего блока — фото 52" loading="lazy" data-lightbox="assets/cases/indoor/indoor-1469.webp" hidden />
-                        <img src="assets/cases/indoor/indoor-1493.webp" alt="Монтаж внутреннего блока — фото 54" loading="lazy" data-lightbox="assets/cases/indoor/indoor-1493.webp" hidden />
-                        <img src="assets/cases/indoor/indoor-1537.webp" alt="Монтаж внутреннего блока — фото 59" loading="lazy" data-lightbox="assets/cases/indoor/indoor-1537.webp" hidden />
-                        <img src="assets/cases/indoor/indoor-1962.webp" alt="Монтаж внутреннего блока — фото 65" loading="lazy" data-lightbox="assets/cases/indoor/indoor-1962.webp" hidden />
-                        <img src="assets/cases/indoor/indoor-2224.webp" alt="Монтаж внутреннего блока — фото 68" loading="lazy" data-lightbox="assets/cases/indoor/indoor-2224.webp" hidden />
-                        <img src="assets/cases/indoor/indoor-2227.webp" alt="Монтаж внутреннего блока — фото 69" loading="lazy" data-lightbox="assets/cases/indoor/indoor-2227.webp" hidden />
-                        <img src="assets/cases/indoor/indoor-2321.webp" alt="Монтаж внутреннего блока — фото 71" loading="lazy" data-lightbox="assets/cases/indoor/indoor-2321.webp" hidden />
-                        <img src="assets/cases/indoor/indoor-2330.webp" alt="Монтаж внутреннего блока — фото 73" loading="lazy" data-lightbox="assets/cases/indoor/indoor-2330.webp" hidden />
-                        <img src="assets/cases/indoor/indoor-2515.webp" alt="Монтаж внутреннего блока — фото 77" loading="lazy" data-lightbox="assets/cases/indoor/indoor-2515.webp" hidden />
-                        <img src="assets/cases/indoor/indoor-2568.webp" alt="Монтаж внутреннего блока — фото 78" loading="lazy" data-lightbox="assets/cases/indoor/indoor-2568.webp" hidden />
-                        <img src="assets/cases/indoor/indoor-2993.webp" alt="Монтаж внутреннего блока — фото 83" loading="lazy" data-lightbox="assets/cases/indoor/indoor-2993.webp" hidden />
-                    </div>
-                </figure>
-                <figure class="works-card works-showcase" id="outdoor-works">
-                    <figcaption class="works-showcase-heading"><h3>Наружные блоки</h3></figcaption>
-                    <button type="button" class="works-showcase-more" aria-expanded="false" aria-controls="outdoor-works-photos" data-showcase-more>Показать все фото <span aria-hidden="true">↓</span></button>
-                    <div class="works-showcase-grid" id="outdoor-works-photos">
-                        <img src="assets/cases/outdoor/outdoor-01.png" alt="Установка наружного блока в Сочи — работа 1" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-01.png" />
-                        <img src="assets/cases/outdoor/outdoor-02.png" alt="Установка наружного блока в Сочи — работа 2" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-02.png" />
-                        <img src="assets/cases/outdoor/outdoor-03.png" alt="Установка наружного блока в Сочи — работа 3" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-03.png" />
-                        <img src="assets/cases/outdoor/outdoor-04.png" alt="Установка наружного блока в Сочи — работа 4" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-04.png" />
-                        <img src="assets/cases/outdoor/outdoor-05.png" alt="Установка наружного блока в Сочи — работа 5" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-05.png" hidden />
-                        <img src="assets/cases/outdoor/outdoor-06.png" alt="Установка наружного блока в Сочи — работа 6" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-06.png" hidden />
-                        <img src="assets/cases/outdoor/outdoor-07.png" alt="Установка наружного блока в Сочи — работа 7" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-07.png" hidden />
-                        <img src="assets/cases/outdoor/outdoor-08.png" alt="Установка наружного блока в Сочи — работа 8" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-08.png" hidden />
-                        <img src="assets/cases/outdoor/outdoor-09.png" alt="Установка наружного блока в Сочи — работа 9" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-09.png" hidden />
-                        <img src="assets/cases/outdoor/outdoor-10.png" alt="Установка наружного блока в Сочи — работа 10" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-10.png" hidden />
-                        <img src="assets/cases/outdoor/outdoor-11.png" alt="Установка наружного блока в Сочи — работа 11" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-11.png" hidden />
-                        <img src="assets/cases/outdoor/outdoor-12.png" alt="Установка наружного блока в Сочи — работа 12" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-12.png" hidden />
-                        <img src="assets/cases/outdoor/outdoor-13.png" alt="Установка наружного блока в Сочи — работа 13" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-13.png" hidden />
-                        <img src="assets/cases/outdoor/outdoor-14.png" alt="Установка наружного блока в Сочи — работа 14" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-14.png" hidden />
-                        <img src="assets/cases/outdoor/outdoor-15.png" alt="Установка наружного блока в Сочи — работа 15" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-15.png" hidden />
-                        <img src="assets/cases/outdoor/outdoor-16.png" alt="Установка наружного блока в Сочи — работа 16" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-16.png" hidden />
-                        <img src="assets/cases/outdoor/outdoor-17.png" alt="Установка наружного блока в Сочи — работа 17" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-17.png" hidden />
-                        <img src="assets/cases/outdoor/outdoor-18.png" alt="Установка наружного блока в Сочи — работа 18" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-18.png" hidden />
-                        <img src="assets/cases/outdoor/outdoor-19.png" alt="Установка наружного блока в Сочи — работа 19" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-19.png" hidden />
-                        <img src="assets/cases/outdoor/outdoor-20.png" alt="Установка наружного блока в Сочи — работа 20" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-20.png" hidden />
-                        <img src="assets/cases/outdoor/outdoor-21.png" alt="Установка наружного блока в Сочи — работа 21" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-21.png" hidden />
-                        <img src="assets/cases/outdoor/outdoor-22.png" alt="Установка наружного блока в Сочи — работа 22" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-22.png" hidden />
-                        <img src="assets/cases/outdoor/outdoor-23.png" alt="Установка наружного блока в Сочи — работа 23" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-23.png" hidden />
-                        <img src="assets/cases/outdoor/outdoor-24.png" alt="Установка наружного блока в Сочи — работа 24" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-24.png" hidden />
-                        <img src="assets/cases/outdoor/outdoor-25.png" alt="Установка наружного блока в Сочи — работа 25" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-25.png" hidden />
-                        <img src="assets/cases/outdoor/outdoor-26.png" alt="Установка наружного блока в Сочи — работа 26" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-26.png" hidden />
-                        <img src="assets/cases/outdoor/outdoor-27.png" alt="Установка наружного блока в Сочи — работа 27" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-27.png" hidden />
-                        <img src="assets/cases/outdoor/outdoor-28.png" alt="Установка наружного блока в Сочи — работа 28" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-28.png" hidden />
-                        <img src="assets/cases/outdoor/outdoor-29.png" alt="Установка наружного блока в Сочи — работа 29" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-29.png" hidden />
-                        <img src="assets/cases/outdoor/outdoor-30.png" alt="Установка наружного блока в Сочи — работа 30" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-30.png" hidden />
-                        <img src="assets/cases/outdoor/outdoor-31.png" alt="Установка наружного блока в Сочи — работа 31" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-31.png" hidden />
-                        <img src="assets/cases/outdoor/outdoor-32.png" alt="Установка наружного блока в Сочи — работа 32" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-32.png" hidden />
-                        <img src="assets/cases/outdoor/outdoor-33.png" alt="Установка наружного блока в Сочи — работа 33" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-33.png" hidden />
-                        <img src="assets/cases/outdoor/outdoor-34.png" alt="Установка наружного блока в Сочи — работа 34" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-34.png" hidden />
-                        <img src="assets/cases/outdoor/outdoor-35.png" alt="Установка наружного блока в Сочи — работа 35" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-35.png" hidden />
-                        <img src="assets/cases/outdoor/outdoor-36.png" alt="Установка наружного блока в Сочи — работа 36" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-36.png" hidden />
-                        <img src="assets/cases/outdoor/outdoor-37.png" alt="Установка наружного блока в Сочи — работа 37" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-37.png" hidden />
-                        <img src="assets/cases/outdoor/outdoor-38.png" alt="Установка наружного блока в Сочи — работа 38" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-38.png" hidden />
-                        <img src="assets/cases/outdoor/outdoor-39.png" alt="Установка наружного блока в Сочи — работа 39" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-39.png" hidden />
-                    </div>
-                </figure>
+            <div class="works-toolbar">
+                <div class="works-filters" role="group" aria-label="Категории фотографий">
+                    <button type="button" class="works-filter" aria-pressed="true" aria-controls="indoor-works" data-works-filter>Внутренние блоки</button>
+                    <button type="button" class="works-filter" aria-pressed="false" aria-controls="outdoor-works" data-works-filter>Наружные блоки</button>
+                </div>
+                <button type="button" class="works-all" data-works-all>Все фото · 39</button>
             </div>
         </div>
+        <div class="works-galleries">
+            <div class="works-arc" id="indoor-works" aria-label="Внутренние блоки" role="group">
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-1518.webp" alt="Daikin на стене с растительным рисунком" loading="lazy" data-lightbox="assets/cases/indoor/indoor-1518.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-0241.webp" alt="Carrera рядом с окном и зеркальной панелью" loading="lazy" data-lightbox="assets/cases/indoor/indoor-0241.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-0279.webp" alt="Чёрный внутренний блок Haier" loading="lazy" data-lightbox="assets/cases/indoor/indoor-0279.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-3312.webp" alt="Ballu на стене с молдингами" loading="lazy" data-lightbox="assets/cases/indoor/indoor-3312.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-1081.webp" alt="Золотистый Hisense над дверным проёмом" loading="lazy" data-lightbox="assets/cases/indoor/indoor-1081.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-3211.webp" alt="Centek на фактурной серой стене" loading="lazy" data-lightbox="assets/cases/indoor/indoor-3211.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-2940.webp" alt="Electrolux рядом с окном и трековым светильником" loading="lazy" data-lightbox="assets/cases/indoor/indoor-2940.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-a85d8b13-08fa-4886-b105-41633db76253.webp" alt="Kentatsu рядом с подвесным светильником" loading="lazy" data-lightbox="assets/cases/indoor/indoor-a85d8b13-08fa-4886-b105-41633db76253.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-3250.webp" alt="Монтаж внутреннего блока — фото 95" loading="lazy" data-lightbox="assets/cases/indoor/indoor-3250.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-3300.webp" alt="Монтаж внутреннего блока — фото 96" loading="lazy" data-lightbox="assets/cases/indoor/indoor-3300.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-3309.webp" alt="Монтаж внутреннего блока — фото 97" loading="lazy" data-lightbox="assets/cases/indoor/indoor-3309.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-3409.webp" alt="Монтаж внутреннего блока — фото 99" loading="lazy" data-lightbox="assets/cases/indoor/indoor-3409.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-0df28e44-153c-43fa-8d28-ed1ecf4e39e7.webp" alt="Монтаж внутреннего блока — фото 9" loading="lazy" data-lightbox="assets/cases/indoor/indoor-0df28e44-153c-43fa-8d28-ed1ecf4e39e7.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-937d9055-279c-40e1-bc31-3094d6ab7dc9.webp" alt="Монтаж внутреннего блока — фото 14" loading="lazy" data-lightbox="assets/cases/indoor/indoor-937d9055-279c-40e1-bc31-3094d6ab7dc9.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-camphoto_758783491.webp" alt="Монтаж внутреннего блока — фото 18" loading="lazy" data-lightbox="assets/cases/indoor/indoor-camphoto_758783491.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-0127.webp" alt="Монтаж внутреннего блока — фото 20" loading="lazy" data-lightbox="assets/cases/indoor/indoor-0127.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-0133.webp" alt="Монтаж внутреннего блока — фото 21" loading="lazy" data-lightbox="assets/cases/indoor/indoor-0133.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-0258.webp" alt="Монтаж внутреннего блока — фото 24" loading="lazy" data-lightbox="assets/cases/indoor/indoor-0258.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-0262.webp" alt="Монтаж внутреннего блока — фото 26" loading="lazy" data-lightbox="assets/cases/indoor/indoor-0262.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-0520.webp" alt="Монтаж внутреннего блока — фото 28" loading="lazy" data-lightbox="assets/cases/indoor/indoor-0520.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-1029.webp" alt="Монтаж внутреннего блока — фото 33" loading="lazy" data-lightbox="assets/cases/indoor/indoor-1029.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-1030.webp" alt="Монтаж внутреннего блока — фото 34" loading="lazy" data-lightbox="assets/cases/indoor/indoor-1030.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-1075.webp" alt="Монтаж внутреннего блока — фото 38" loading="lazy" data-lightbox="assets/cases/indoor/indoor-1075.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-1166.webp" alt="Монтаж внутреннего блока — фото 40" loading="lazy" data-lightbox="assets/cases/indoor/indoor-1166.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-1172.webp" alt="Монтаж внутреннего блока — фото 42" loading="lazy" data-lightbox="assets/cases/indoor/indoor-1172.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-1308.webp" alt="Монтаж внутреннего блока — фото 45" loading="lazy" data-lightbox="assets/cases/indoor/indoor-1308.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-1311.webp" alt="Монтаж внутреннего блока — фото 47" loading="lazy" data-lightbox="assets/cases/indoor/indoor-1311.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-1419.webp" alt="Монтаж внутреннего блока — фото 50" loading="lazy" data-lightbox="assets/cases/indoor/indoor-1419.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-1469.webp" alt="Монтаж внутреннего блока — фото 52" loading="lazy" data-lightbox="assets/cases/indoor/indoor-1469.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-1493.webp" alt="Монтаж внутреннего блока — фото 54" loading="lazy" data-lightbox="assets/cases/indoor/indoor-1493.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-1537.webp" alt="Монтаж внутреннего блока — фото 59" loading="lazy" data-lightbox="assets/cases/indoor/indoor-1537.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-1962.webp" alt="Монтаж внутреннего блока — фото 65" loading="lazy" data-lightbox="assets/cases/indoor/indoor-1962.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-2224.webp" alt="Монтаж внутреннего блока — фото 68" loading="lazy" data-lightbox="assets/cases/indoor/indoor-2224.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-2227.webp" alt="Монтаж внутреннего блока — фото 69" loading="lazy" data-lightbox="assets/cases/indoor/indoor-2227.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-2321.webp" alt="Монтаж внутреннего блока — фото 71" loading="lazy" data-lightbox="assets/cases/indoor/indoor-2321.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-2330.webp" alt="Монтаж внутреннего блока — фото 73" loading="lazy" data-lightbox="assets/cases/indoor/indoor-2330.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-2515.webp" alt="Монтаж внутреннего блока — фото 77" loading="lazy" data-lightbox="assets/cases/indoor/indoor-2515.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-2568.webp" alt="Монтаж внутреннего блока — фото 78" loading="lazy" data-lightbox="assets/cases/indoor/indoor-2568.webp" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/indoor/indoor-2993.webp" alt="Монтаж внутреннего блока — фото 83" loading="lazy" data-lightbox="assets/cases/indoor/indoor-2993.webp" /></button>
+            </div>
+            <div class="works-arc" id="outdoor-works" aria-label="Наружные блоки" role="group" hidden>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-01.png" alt="Установка наружного блока в Сочи — работа 1" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-01.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-02.png" alt="Установка наружного блока в Сочи — работа 2" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-02.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-03.png" alt="Установка наружного блока в Сочи — работа 3" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-03.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-04.png" alt="Установка наружного блока в Сочи — работа 4" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-04.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-05.png" alt="Установка наружного блока в Сочи — работа 5" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-05.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-06.png" alt="Установка наружного блока в Сочи — работа 6" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-06.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-07.png" alt="Установка наружного блока в Сочи — работа 7" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-07.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-08.png" alt="Установка наружного блока в Сочи — работа 8" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-08.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-09.png" alt="Установка наружного блока в Сочи — работа 9" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-09.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-10.png" alt="Установка наружного блока в Сочи — работа 10" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-10.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-11.png" alt="Установка наружного блока в Сочи — работа 11" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-11.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-12.png" alt="Установка наружного блока в Сочи — работа 12" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-12.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-13.png" alt="Установка наружного блока в Сочи — работа 13" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-13.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-14.png" alt="Установка наружного блока в Сочи — работа 14" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-14.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-15.png" alt="Установка наружного блока в Сочи — работа 15" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-15.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-16.png" alt="Установка наружного блока в Сочи — работа 16" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-16.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-17.png" alt="Установка наружного блока в Сочи — работа 17" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-17.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-18.png" alt="Установка наружного блока в Сочи — работа 18" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-18.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-19.png" alt="Установка наружного блока в Сочи — работа 19" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-19.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-20.png" alt="Установка наружного блока в Сочи — работа 20" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-20.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-21.png" alt="Установка наружного блока в Сочи — работа 21" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-21.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-22.png" alt="Установка наружного блока в Сочи — работа 22" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-22.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-23.png" alt="Установка наружного блока в Сочи — работа 23" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-23.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-24.png" alt="Установка наружного блока в Сочи — работа 24" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-24.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-25.png" alt="Установка наружного блока в Сочи — работа 25" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-25.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-26.png" alt="Установка наружного блока в Сочи — работа 26" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-26.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-27.png" alt="Установка наружного блока в Сочи — работа 27" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-27.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-28.png" alt="Установка наружного блока в Сочи — работа 28" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-28.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-29.png" alt="Установка наружного блока в Сочи — работа 29" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-29.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-30.png" alt="Установка наружного блока в Сочи — работа 30" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-30.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-31.png" alt="Установка наружного блока в Сочи — работа 31" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-31.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-32.png" alt="Установка наружного блока в Сочи — работа 32" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-32.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-33.png" alt="Установка наружного блока в Сочи — работа 33" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-33.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-34.png" alt="Установка наружного блока в Сочи — работа 34" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-34.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-35.png" alt="Установка наружного блока в Сочи — работа 35" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-35.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-36.png" alt="Установка наружного блока в Сочи — работа 36" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-36.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-37.png" alt="Установка наружного блока в Сочи — работа 37" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-37.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-38.png" alt="Установка наружного блока в Сочи — работа 38" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-38.png" /></button>
+                <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-39.png" alt="Установка наружного блока в Сочи — работа 39" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-39.png" /></button>
+            </div>
+        </div>
+        <div class="works-arc-controls">
+            <button type="button" class="works-arc-arrow" data-works-step="-1" aria-label="Предыдущий кадр ленты">❮</button>
+            <div>
+                <span class="works-arc-count" data-works-count></span>
+                <p class="works-arc-caption" data-works-caption></p>
+            </div>
+            <button type="button" class="works-arc-arrow" data-works-step="1" aria-label="Следующий кадр ленты">❯</button>
+        </div>
+        <p class="works-arc-hint">Потяните ленту, чтобы листать. Нажмите на фото, чтобы увеличить.</p>
     </section>
 
     <!-- FAQ -->
@@ -2339,7 +2448,7 @@
         <button type="button" class="lightbox-nav lightbox-prev" aria-label="Предыдущее фото" data-lightbox-prev>&#10094;</button>
         <button type="button" class="lightbox-nav lightbox-next" aria-label="Следующее фото" data-lightbox-next>&#10095;</button>
         <button type="button" class="lightbox-close" aria-label="Закрыть" data-lightbox-close>&times;</button>
-        <img src="" alt="" id="lightbox-img" />
+        <img alt="" id="lightbox-img" />
     </div>
 
     <!-- FOOTER -->
@@ -2507,6 +2616,7 @@
             if (!overlay || !imgEl) return;
             var thumbs = [];
             var currentIndex = 0;
+            var opener;
             function showImage(index) {
                 if (!thumbs.length) return;
                 currentIndex = (index + thumbs.length) % thumbs.length;
@@ -2515,25 +2625,110 @@
                 imgEl.src = full;
                 imgEl.alt = thumb.alt || '';
             }
-            function openLb(index) {
+            function openLb(index, trigger) {
+                opener = trigger;
                 showImage(index);
                 overlay.classList.add('is-open');
                 document.body.style.overflow = 'hidden';
+                closeBtn.focus();
             }
             function closeLb() {
                 overlay.classList.remove('is-open');
-                imgEl.src = '';
+                imgEl.removeAttribute('src');
                 document.body.style.overflow = '';
+                if (opener) opener.focus({preventScroll: true});
             }
-            document.querySelectorAll('.works-showcase-grid').forEach(function (grid) {
-                var photos = Array.from(grid.querySelectorAll('img[data-lightbox]'));
-                photos.forEach(function (photo, index) {
-                    photo.addEventListener('click', function () {
-                        thumbs = photos;
-                        openLb(index);
+
+            var works = document.getElementById('works');
+            var tracks = Array.from(works.querySelectorAll('.works-arc'));
+            var filters = works.querySelectorAll('[data-works-filter]');
+            var all = works.querySelector('[data-works-all]');
+            var count = works.querySelector('[data-works-count]');
+            var caption = works.querySelector('[data-works-caption]');
+            var steps = works.querySelectorAll('[data-works-step]');
+            var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            var activeTrack = tracks[0];
+
+            function updateWorks() {
+                var track = activeTrack;
+                var first = track.firstElementChild;
+                var stride = track.children[1].offsetLeft - first.offsetLeft;
+                var center = track.scrollLeft + (track.clientWidth - first.offsetWidth) / 2;
+                var index = Math.min(track.children.length - 1, Math.max(0, Math.round(center / stride)));
+                count.textContent = (index + 1) + ' / ' + track.children.length;
+                caption.textContent = track.children[index].firstElementChild.alt;
+                steps[0].disabled = track.scrollLeft < 1;
+                steps[1].disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+                return index;
+            }
+
+            tracks.forEach(function (track) {
+                var photos = Array.from(track.querySelectorAll('[data-lightbox]'));
+                var drag;
+                var moved = false;
+                track.addEventListener('pointerdown', function (event) {
+                    moved = false;
+                    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+                    drag = {id: event.pointerId, x: event.clientX, start: track.scrollLeft};
+                });
+                track.addEventListener('pointermove', function (event) {
+                    if (!drag || drag.id !== event.pointerId) return;
+                    var distance = event.clientX - drag.x;
+                    if (!moved && Math.abs(distance) < 6) return;
+                    if (!moved) {
+                        moved = true;
+                        track.setPointerCapture(event.pointerId);
+                        track.classList.add('is-dragging');
+                    }
+                    track.scrollLeft = drag.start - distance;
+                });
+                function finishDrag(event) {
+                    if (!drag || drag.id !== event.pointerId) return;
+                    drag = undefined;
+                    track.classList.remove('is-dragging');
+                }
+                track.addEventListener('pointerup', finishDrag);
+                track.addEventListener('pointercancel', finishDrag);
+                track.addEventListener('pointerleave', function (event) {
+                    if (!moved) finishDrag(event);
+                });
+                track.addEventListener('scroll', function () {
+                    if (activeTrack === track) updateWorks();
+                }, {passive: true});
+                track.addEventListener('click', function (event) {
+                    var button = event.target.closest('.works-arc-photo');
+                    if (!button || (moved && event.detail)) return;
+                    thumbs = photos;
+                    openLb(photos.indexOf(button.firstElementChild), button);
+                });
+            });
+            filters.forEach(function (button) {
+                button.addEventListener('click', function () {
+                    activeTrack = document.getElementById(button.getAttribute('aria-controls'));
+                    filters.forEach(function (filter) {
+                        filter.setAttribute('aria-pressed', String(filter === button));
+                    });
+                    tracks.forEach(function (track) { track.hidden = track !== activeTrack; });
+                    all.textContent = 'Все фото · ' + activeTrack.children.length;
+                    updateWorks();
+                });
+            });
+            steps.forEach(function (button) {
+                button.addEventListener('click', function () {
+                    var stride = activeTrack.children[1].offsetLeft - activeTrack.firstElementChild.offsetLeft;
+                    activeTrack.scrollBy({
+                        left: Number(button.dataset.worksStep) * stride,
+                        behavior: reducedMotion.matches ? 'instant' : 'smooth'
                     });
                 });
             });
+            all.addEventListener('click', function () {
+                thumbs = Array.from(activeTrack.querySelectorAll('[data-lightbox]'));
+                openLb(updateWorks(), all);
+            });
+            new ResizeObserver(updateWorks).observe(works);
+            updateWorks();
+
             if (prevBtn) prevBtn.addEventListener('click', function (e) {
                 e.stopPropagation();
                 showImage(currentIndex - 1);
@@ -2710,25 +2905,6 @@
             setTimeout(function () { elapsed = true; tryDismiss(); }, minTime);
         })();
     </script>
-<script>
-        document.querySelectorAll('[data-showcase-more]').forEach(function (button) {
-            var gallery = button.closest('.works-showcase');
-            var photos = Array.from(document.getElementById(button.getAttribute('aria-controls')).querySelectorAll('img'));
-            var extraPhotos = photos.filter(function (photo) { return photo.hidden; });
-            button.addEventListener('click', function () {
-                var expanded = button.getAttribute('aria-expanded') === 'true';
-                var headerOffset = document.querySelector('.site-header').getBoundingClientRect().bottom + 8;
-                gallery.style.setProperty('--works-header-offset', headerOffset + 'px');
-                if (expanded) {
-                    var galleryTop = gallery.getBoundingClientRect().top;
-                    if (galleryTop < headerOffset) window.scrollBy(0, galleryTop - headerOffset);
-                }
-                extraPhotos.forEach(function (photo) { photo.hidden = expanded; });
-                button.setAttribute('aria-expanded', String(!expanded));
-                button.innerHTML = expanded ? 'Показать все фото <span aria-hidden="true">↓</span>' : 'Свернуть галерею <span aria-hidden="true">↑</span>';
-            });
-        });
-</script>
 <script src="/assets/leads.js?v=1" defer></script>
 </body>
 </html>
