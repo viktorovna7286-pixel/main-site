@@ -116,8 +116,8 @@
       ]
     },
     {
-      "title": "Подготовка пола и инженерия",
-      "text": "До чистовой отделки подготовили основание, разложили контуры тёплого пола и выполнили разводку коммуникаций. На потолке видны трассы будущих инженерных систем.",
+      "title": "Основание и тёплый пол",
+      "text": "На снимках видны подготовка основания, выравнивание засыпки и контуры тёплого пола перед устройством стяжки.",
       "rows": [
         [
           {
@@ -131,6 +131,16 @@
             "source_url": "https://drive.google.com/file/d/1AGLa2sq0DCsVL9eixiWikwDojNzUiu3s/view?usp=drivesdk"
           },
           {
+            "src": "editorial/stage-2992-selected.webp",
+            "preview": "editorial/stage-2992-selected-preview.webp",
+            "width": 960,
+            "height": 1280,
+            "caption": "Выравнивание засыпки у остекления",
+            "alt": "Выравнивание засыпки у остекления",
+            "source": "5215711862706612992.jpg",
+            "source_url": "https://drive.google.com/file/d/1wfxxbBeXjPGE65Ek2co-5KC6KtmBaBIL/view?usp=drivesdk"
+          },
+          {
             "src": "editorial/stage-3002-selected.webp",
             "preview": "editorial/stage-3002-selected-preview.webp",
             "width": 898,
@@ -139,7 +149,15 @@
             "alt": "Контуры тёплого пола до устройства стяжки",
             "source": "5215711862706613002.jpg",
             "source_url": "https://drive.google.com/file/d/1wFpvCQ7mjWacb0EQ9EadpZaFAWrXB1N5/view?usp=drivesdk"
-          },
+          }
+        ]
+      ]
+    },
+    {
+      "title": "Инженерия и потолки",
+      "text": "До обшивки потолка видны трассы коммуникаций и металлический каркас. После монтажа листов мастера обработали швы и сохранили ниши под освещение.",
+      "rows": [
+        [
           {
             "src": "editorial/stage-3003-selected.webp",
             "preview": "editorial/stage-3003-selected-preview.webp",
@@ -149,13 +167,45 @@
             "alt": "Разводка коммуникаций до закрытия потолка",
             "source": "5215711862706613003.jpg",
             "source_url": "https://drive.google.com/file/d/1oYSTsg60zzmGgmRoh4RxfLktfr3ZXEB6/view?usp=drivesdk"
+          },
+          {
+            "src": "editorial/stage-3004-selected.webp",
+            "preview": "editorial/stage-3004-selected-preview.webp",
+            "width": 894,
+            "height": 1192,
+            "caption": "Каркас потолка и открытые коммуникации",
+            "alt": "Каркас потолка и открытые коммуникации",
+            "source": "5215711862706613004.jpg",
+            "source_url": "https://drive.google.com/file/d/1eDqWXcrtLw84pHGCEzvfRUgOnv3CfFHK/view?usp=drivesdk"
+          },
+          {
+            "src": "editorial/stage-3028-selected.webp",
+            "preview": "editorial/stage-3028-selected-preview.webp",
+            "width": 960,
+            "height": 1280,
+            "caption": "Листовая обшивка потолка с обработанными швами",
+            "alt": "Листовая обшивка потолка с обработанными швами",
+            "source": "5215711862706613028.jpg",
+            "source_url": "https://drive.google.com/file/d/1kgZPgtWls3RD0gnTcxD79C6lCahV4k9-/view?usp=drivesdk"
+          }
+        ],
+        [
+          {
+            "src": "editorial/stage-3074-selected.webp",
+            "preview": "editorial/stage-3074-selected-preview.webp",
+            "width": 960,
+            "height": 1280,
+            "caption": "Потолочная ниша и выводы под светильники",
+            "alt": "Потолочная ниша и выводы под светильники",
+            "source": "5215711862706613074.jpg",
+            "source_url": "https://drive.google.com/file/d/14dChUhtzRJNj0QYFBK6_hZHRlEjVRM8L/view?usp=drivesdk"
           }
         ]
       ]
     },
     {
-      "title": "Санузлы и чистовая отделка",
-      "text": "Выводы для сантехники подготовили до облицовки. На рабочих фотографиях виден переход от открытых стен и выводов к плитке с крупным рисунком.",
+      "title": "Подготовка и облицовка санузлов",
+      "text": "Выводы для сантехники подготовили заранее. В рабочей серии видны облицовка пола мелким рисунком и крупные тёмные плиты у душевой.",
       "rows": [
         [
           {
@@ -169,6 +219,28 @@
             "source_url": "https://drive.google.com/file/d/1OJtTw3L2t4Kf1gLMDAuCV0D0QdYYUHXd/view?usp=drivesdk"
           },
           {
+            "src": "editorial/stage-3044-selected.webp",
+            "preview": "editorial/stage-3044-selected-preview.webp",
+            "width": 960,
+            "height": 1280,
+            "caption": "Подготовка стен и потолка санузла",
+            "alt": "Подготовка стен и потолка санузла",
+            "source": "5215711862706613044.jpg",
+            "source_url": "https://drive.google.com/file/d/1Gcbts15K3pU1uW_O9xpYkLZVwqAc8FF5/view?usp=drivesdk"
+          },
+          {
+            "src": "editorial/stage-3048-selected.webp",
+            "preview": "editorial/stage-3048-selected-preview.webp",
+            "width": 960,
+            "height": 1280,
+            "caption": "Напольная облицовка во время работ",
+            "alt": "Напольная облицовка во время работ",
+            "source": "5215711862706613048.jpg",
+            "source_url": "https://drive.google.com/file/d/1v1ZZBM-KLkUvZuPvsn6dXL6oTD2cdgrD/view?usp=drivesdk"
+          }
+        ],
+        [
+          {
             "src": "editorial/stage-3051-selected.webp",
             "preview": "editorial/stage-3051-selected-preview.webp",
             "width": 960,
@@ -177,15 +249,73 @@
             "alt": "Тёмная плитка в зоне душевой",
             "source": "5215711862706613051.jpg",
             "source_url": "https://drive.google.com/file/d/1X5dCEF7dxG3AgcU3MUGBEoApMFMd7elY/view?usp=drivesdk"
+          },
+          {
+            "src": "editorial/stage-3078-selected.webp",
+            "preview": "editorial/stage-3078-selected-preview.webp",
+            "width": 960,
+            "height": 1280,
+            "caption": "Тёмная облицовка и установленный подвесной унитаз",
+            "alt": "Тёмная облицовка и установленный подвесной унитаз",
+            "source": "5215711862706613078.jpg",
+            "source_url": "https://drive.google.com/file/d/1r7_5dRZyDiH-zfo9u98azHP6lzbFmMpC/view?usp=drivesdk"
+          }
+        ]
+      ]
+    },
+    {
+      "title": "Стены и чистовой пол",
+      "text": "Рабочим светом проверяли поверхность стены. На следующих кадрах видны рельефная стеновая панель и уложенное напольное покрытие.",
+      "rows": [
+        [
+          {
+            "src": "editorial/stage-3052-selected.webp",
+            "preview": "editorial/stage-3052-selected-preview.webp",
+            "width": 960,
+            "height": 1280,
+            "caption": "Проверка стены направленным рабочим светом",
+            "alt": "Проверка стены направленным рабочим светом",
+            "source": "5215711862706613052.jpg",
+            "source_url": "https://drive.google.com/file/d/18XLMmgeRwA-sTs8YzPkp9_qnRfGJKZxj/view?usp=drivesdk"
+          },
+          {
+            "src": "editorial/stage-3062-selected.webp",
+            "preview": "editorial/stage-3062-selected-preview.webp",
+            "width": 960,
+            "height": 1280,
+            "caption": "Рельефная панель на стене",
+            "alt": "Рельефная панель на стене",
+            "source": "5215711862706613062.jpg",
+            "source_url": "https://drive.google.com/file/d/1Ur6-yAz4pIKyVDm7eY6kZJCPQxpJ8irN/view?usp=drivesdk"
+          },
+          {
+            "src": "editorial/stage-3071-selected.webp",
+            "preview": "editorial/stage-3071-selected-preview.webp",
+            "width": 960,
+            "height": 1280,
+            "caption": "Уложенное покрытие пола у выхода к окну",
+            "alt": "Уложенное покрытие пола у выхода к окну",
+            "source": "5215711862706613071.jpg",
+            "source_url": "https://drive.google.com/file/d/1oIBrQTvMQxNMPV6G4whqbiLU5UZbCMUT/view?usp=drivesdk"
           }
         ]
       ]
     },
     {
       "title": "Лестница и свет",
-      "text": "Подсветку ступеней проверили на этапе отделки. После монтажа стеклянного ограждения свет сохранил видимую линию каждой ступени.",
+      "text": "Сначала видна лестница с защищёнными ступенями. Затем проверили подсветку и установили стеклянное ограждение.",
       "rows": [
         [
+          {
+            "src": "editorial/stage-3054-selected.webp",
+            "preview": "editorial/stage-3054-selected-preview.webp",
+            "width": 960,
+            "height": 1280,
+            "caption": "Лестница на этапе отделки, до установки ограждения",
+            "alt": "Лестница на этапе отделки, до установки ограждения",
+            "source": "5215711862706613054.jpg",
+            "source_url": "https://drive.google.com/file/d/1JjXeHjalzxt8xXj0Fylrd9FG-Fj3Hatm/view?usp=drivesdk"
+          },
           {
             "src": "editorial/stage-3066-selected.webp",
             "preview": "editorial/stage-3066-selected-preview.webp",
