@@ -1690,46 +1690,31 @@
             text-transform: uppercase;
             letter-spacing: 0.075em;
         }
-        .works-toolbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            margin-bottom: 1rem;
-        }
         .works-filters {
             display: flex;
+            justify-content: center;
             flex-wrap: wrap;
-            gap: 0.25rem;
-            padding: 0.25rem;
-            border: 1px solid #423822;
-            border-radius: 0.75rem;
-            background: #191713;
+            gap: 0.25rem 1rem;
+            margin-bottom: 1.25rem;
         }
-        .works-filter, .works-all {
-            padding: 0.55rem 0.85rem;
-            border: 1px solid transparent;
-            border-radius: 0.5rem;
+        .works-filter {
+            padding: 0.55rem 0.35rem;
+            border: 0;
+            border-bottom: 2px solid transparent;
             font-size: 0.875rem;
             font-weight: 600;
             background: transparent;
             color: #e7e2d7;
             cursor: pointer;
         }
-        .works-filter[aria-pressed="true"], .works-all:hover {
-            color: #f0d17a;
-            border-color: #67542e;
-            background: #2b2417;
-        }
-        .works-all { border-color: #67542e; color: #f0d17a; }
+        .works-filter:hover, .works-filter[aria-pressed="true"] { color: #f0d17a; }
+        .works-filter[aria-pressed="true"] { border-bottom-color: #c9a84c; }
         .works-arc {
             display: flex;
             gap: 0.625rem;
-            height: clamp(300px, 32vw, 470px);
+            height: clamp(330px, 39vw, 620px);
             overflow-x: auto;
             scrollbar-width: none;
-            scroll-snap-type: x mandatory;
             overscroll-behavior-x: contain;
             clip-path: polygon(
                 0 0, 5% 2%, 10% 3.8%, 20% 6.7%, 30% 8.8%, 40% 10.1%, 50% 10.5%,
@@ -1741,13 +1726,12 @@
         }
         .works-arc[hidden] { display: none; }
         .works-arc::-webkit-scrollbar { display: none; }
-        .works-arc.is-dragging { scroll-snap-type: none; cursor: grabbing; }
+        .works-arc.is-dragging { cursor: grabbing; }
         .works-arc-photo {
-            flex: 0 0 clamp(195px, 22vw, 350px);
+            flex: 0 0 clamp(210px, 25vw, 445px);
             min-width: 0;
             padding: 0;
             border: 0;
-            scroll-snap-align: center;
             cursor: inherit;
             user-select: none;
             background: #25221c;
@@ -1760,28 +1744,7 @@
             object-position: center 36%;
             pointer-events: none;
         }
-        .works-arc-controls {
-            display: grid;
-            grid-template-columns: 44px minmax(0, 19rem) 44px;
-            align-items: center;
-            justify-content: center;
-            gap: 0.75rem;
-            padding-top: 1rem;
-            text-align: center;
-        }
-        .works-arc-arrow {
-            width: 44px;
-            height: 44px;
-            border: 1px solid #67542e;
-            border-radius: 50%;
-            color: #f0d17a;
-            background: #221e16;
-        }
-        .works-arc-arrow:disabled { opacity: 0.4; cursor: default; }
-        .works-arc-count { color: #f0d17a; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
-        .works-arc-caption { margin: 0.2rem 0 0; font-size: 0.9rem; }
-        .works-arc-hint { margin: 0.75rem 1rem 0; text-align: center; color: #b6b0a5; font-size: 0.8rem; }
-        .works-filter:focus-visible, .works-all:focus-visible, .works-arc-arrow:focus-visible {
+        .works-filter:focus-visible {
             outline: 2px solid #e8c96b;
             outline-offset: 3px;
         }
@@ -1789,7 +1752,6 @@
         @media (max-width: 639px) {
             .works-arc { gap: 0.45rem; height: clamp(245px, 73vw, 350px); }
             .works-arc-photo { flex-basis: 57vw; }
-            .works-toolbar { justify-content: center; }
         }
 
         h1, h2, h3, h4, h5, h6 { font-family: 'Unbounded', sans-serif !important; font-style: normal; }
@@ -2181,12 +2143,9 @@
             <p class="works-intro font-description px-2">
                 От первых трасс до готовой системы. Посмотрите, как выглядят наши работы на реальных объектах в Сочи.
             </p>
-            <div class="works-toolbar">
-                <div class="works-filters" role="group" aria-label="Категории фотографий">
-                    <button type="button" class="works-filter" aria-pressed="true" aria-controls="indoor-works" data-works-filter>Внутренние блоки</button>
-                    <button type="button" class="works-filter" aria-pressed="false" aria-controls="outdoor-works" data-works-filter>Наружные блоки</button>
-                </div>
-                <button type="button" class="works-all" data-works-all>Все фото · 39</button>
+            <div class="works-filters" role="group" aria-label="Категории фотографий">
+                <button type="button" class="works-filter" aria-pressed="true" aria-controls="indoor-works" data-works-filter>Внутренние блоки</button>
+                <button type="button" class="works-filter" aria-pressed="false" aria-controls="outdoor-works" data-works-filter>Наружные блоки</button>
             </div>
         </div>
         <div class="works-galleries">
@@ -2273,15 +2232,6 @@
                 <button type="button" class="works-arc-photo"><img src="assets/cases/outdoor/outdoor-39.png" alt="Установка наружного блока в Сочи — работа 39" loading="lazy" data-lightbox="assets/cases/outdoor/outdoor-39.png" /></button>
             </div>
         </div>
-        <div class="works-arc-controls">
-            <button type="button" class="works-arc-arrow" data-works-step="-1" aria-label="Предыдущий кадр ленты">❮</button>
-            <div>
-                <span class="works-arc-count" data-works-count></span>
-                <p class="works-arc-caption" data-works-caption></p>
-            </div>
-            <button type="button" class="works-arc-arrow" data-works-step="1" aria-label="Следующий кадр ленты">❯</button>
-        </div>
-        <p class="works-arc-hint">Потяните ленту, чтобы листать. Нажмите на фото, чтобы увеличить.</p>
     </section>
 
     <!-- FAQ -->
@@ -2642,32 +2592,65 @@
             var works = document.getElementById('works');
             var tracks = Array.from(works.querySelectorAll('.works-arc'));
             var filters = works.querySelectorAll('[data-works-filter]');
-            var all = works.querySelector('[data-works-all]');
-            var count = works.querySelector('[data-works-count]');
-            var caption = works.querySelector('[data-works-caption]');
-            var steps = works.querySelectorAll('[data-works-step]');
             var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-            var activeTrack = tracks[0];
-
-            function updateWorks() {
-                var track = activeTrack;
-                var first = track.firstElementChild;
-                var stride = track.children[1].offsetLeft - first.offsetLeft;
-                var center = track.scrollLeft + (track.clientWidth - first.offsetWidth) / 2;
-                var index = Math.min(track.children.length - 1, Math.max(0, Math.round(center / stride)));
-                count.textContent = (index + 1) + ' / ' + track.children.length;
-                caption.textContent = track.children[index].firstElementChild.alt;
-                steps[0].disabled = track.scrollLeft < 1;
-                steps[1].disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
-                return index;
-            }
 
             tracks.forEach(function (track) {
                 var photos = Array.from(track.querySelectorAll('[data-lightbox]'));
                 var drag;
                 var moved = false;
+                var frame = 0;
+                var lastTime;
+                var distance = 0;
+                var direction = 1;
+                var inView = false;
+                var hovered = false;
+                var resumeAfter = 0;
+
+                function autoScroll(time) {
+                    var elapsed = lastTime === undefined ? 0 : Math.min(time - lastTime, 50);
+                    lastTime = time;
+                    var focused = document.activeElement;
+                    var keyboardFocus = track.contains(focused) && focused.matches(':focus-visible');
+                    var canScroll = !drag && time >= resumeAfter && !track.hidden && !document.hidden
+                        && !overlay.classList.contains('is-open') && !keyboardFocus;
+                    if (canScroll) {
+                        var end = track.scrollWidth - track.clientWidth;
+                        if (track.scrollLeft >= end - 1) direction = -1;
+                        else if (track.scrollLeft <= 1) direction = 1;
+                        distance += elapsed * 0.08;
+                        var pixels = Math.floor(distance);
+                        if (pixels) {
+                            track.scrollLeft += pixels * direction;
+                            distance -= pixels;
+                        }
+                    }
+                    frame = requestAnimationFrame(autoScroll);
+                }
+
+                function setPlayback() {
+                    if ((inView || hovered) && !reducedMotion.matches) {
+                        if (!frame) frame = requestAnimationFrame(autoScroll);
+                    } else {
+                        cancelAnimationFrame(frame);
+                        frame = 0;
+                        lastTime = undefined;
+                        distance = 0;
+                    }
+                }
+
+                new IntersectionObserver(function (entries) {
+                    inView = entries[0].intersectionRatio >= 0.35;
+                    setPlayback();
+                }, {threshold: 0.35}).observe(track);
+                reducedMotion.addEventListener('change', setPlayback);
+                track.addEventListener('pointerenter', function (event) {
+                    if (event.pointerType !== 'mouse') return;
+                    hovered = true;
+                    setPlayback();
+                });
                 track.addEventListener('pointerdown', function (event) {
                     moved = false;
+                    resumeAfter = performance.now() + 3500;
                     if (event.pointerType !== 'mouse' || event.button !== 0) return;
                     drag = {id: event.pointerId, x: event.clientX, start: track.scrollLeft};
                 });
@@ -2685,16 +2668,16 @@
                 function finishDrag(event) {
                     if (!drag || drag.id !== event.pointerId) return;
                     drag = undefined;
+                    if (moved) resumeAfter = performance.now() + 3500;
                     track.classList.remove('is-dragging');
                 }
                 track.addEventListener('pointerup', finishDrag);
                 track.addEventListener('pointercancel', finishDrag);
                 track.addEventListener('pointerleave', function (event) {
+                    hovered = false;
+                    setPlayback();
                     if (!moved) finishDrag(event);
                 });
-                track.addEventListener('scroll', function () {
-                    if (activeTrack === track) updateWorks();
-                }, {passive: true});
                 track.addEventListener('click', function (event) {
                     var button = event.target.closest('.works-arc-photo');
                     if (!button || (moved && event.detail)) return;
@@ -2704,30 +2687,13 @@
             });
             filters.forEach(function (button) {
                 button.addEventListener('click', function () {
-                    activeTrack = document.getElementById(button.getAttribute('aria-controls'));
+                    var selectedTrack = document.getElementById(button.getAttribute('aria-controls'));
                     filters.forEach(function (filter) {
                         filter.setAttribute('aria-pressed', String(filter === button));
                     });
-                    tracks.forEach(function (track) { track.hidden = track !== activeTrack; });
-                    all.textContent = 'Все фото · ' + activeTrack.children.length;
-                    updateWorks();
+                    tracks.forEach(function (track) { track.hidden = track !== selectedTrack; });
                 });
             });
-            steps.forEach(function (button) {
-                button.addEventListener('click', function () {
-                    var stride = activeTrack.children[1].offsetLeft - activeTrack.firstElementChild.offsetLeft;
-                    activeTrack.scrollBy({
-                        left: Number(button.dataset.worksStep) * stride,
-                        behavior: reducedMotion.matches ? 'instant' : 'smooth'
-                    });
-                });
-            });
-            all.addEventListener('click', function () {
-                thumbs = Array.from(activeTrack.querySelectorAll('[data-lightbox]'));
-                openLb(updateWorks(), all);
-            });
-            new ResizeObserver(updateWorks).observe(works);
-            updateWorks();
 
             if (prevBtn) prevBtn.addEventListener('click', function (e) {
                 e.stopPropagation();
