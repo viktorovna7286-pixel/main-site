@@ -121,31 +121,34 @@
       "rows": [
         [
           {
-            "src": "editorial/stage-2993.webp",
-            "preview": "editorial/stage-2993-preview.webp",
-            "width": 722,
-            "height": 1280,
+            "src": "editorial/stage-2993-selected.webp",
+            "preview": "editorial/stage-2993-selected-preview.webp",
+            "width": 711,
+            "height": 1260,
             "caption": "Подготовка основания пола у окна",
             "alt": "Подготовка основания пола у окна",
-            "source": "5215711862706612993.jpg"
+            "source": "5215711862706612993.jpg",
+            "source_url": "https://drive.google.com/file/d/1AGLa2sq0DCsVL9eixiWikwDojNzUiu3s/view?usp=drivesdk"
           },
           {
-            "src": "editorial/stage-3002.webp",
-            "preview": "editorial/stage-3002-preview.webp",
-            "width": 960,
-            "height": 1280,
+            "src": "editorial/stage-3002-selected.webp",
+            "preview": "editorial/stage-3002-selected-preview.webp",
+            "width": 898,
+            "height": 1197,
             "caption": "Контуры тёплого пола до устройства стяжки",
             "alt": "Контуры тёплого пола до устройства стяжки",
-            "source": "5215711862706613002.jpg"
+            "source": "5215711862706613002.jpg",
+            "source_url": "https://drive.google.com/file/d/1wFpvCQ7mjWacb0EQ9EadpZaFAWrXB1N5/view?usp=drivesdk"
           },
           {
-            "src": "editorial/stage-3003.webp",
-            "preview": "editorial/stage-3003-preview.webp",
-            "width": 960,
-            "height": 1280,
+            "src": "editorial/stage-3003-selected.webp",
+            "preview": "editorial/stage-3003-selected-preview.webp",
+            "width": 949,
+            "height": 1265,
             "caption": "Разводка коммуникаций до закрытия потолка",
             "alt": "Разводка коммуникаций до закрытия потолка",
-            "source": "5215711862706613003.jpg"
+            "source": "5215711862706613003.jpg",
+            "source_url": "https://drive.google.com/file/d/1oYSTsg60zzmGgmRoh4RxfLktfr3ZXEB6/view?usp=drivesdk"
           }
         ]
       ]
@@ -156,22 +159,24 @@
       "rows": [
         [
           {
-            "src": "editorial/stage-3046.webp",
-            "preview": "editorial/stage-3046-preview.webp",
-            "width": 960,
-            "height": 1280,
+            "src": "editorial/stage-3046-selected.webp",
+            "preview": "editorial/stage-3046-selected-preview.webp",
+            "width": 908,
+            "height": 1211,
             "caption": "Выводы сантехники до облицовки",
             "alt": "Выводы сантехники до облицовки",
-            "source": "5215711862706613046.jpg"
+            "source": "5215711862706613046.jpg",
+            "source_url": "https://drive.google.com/file/d/1OJtTw3L2t4Kf1gLMDAuCV0D0QdYYUHXd/view?usp=drivesdk"
           },
           {
-            "src": "editorial/stage-3051.webp",
-            "preview": "editorial/stage-3051-preview.webp",
+            "src": "editorial/stage-3051-selected.webp",
+            "preview": "editorial/stage-3051-selected-preview.webp",
             "width": 960,
             "height": 1280,
             "caption": "Тёмная плитка в зоне душевой",
             "alt": "Тёмная плитка в зоне душевой",
-            "source": "5215711862706613051.jpg"
+            "source": "5215711862706613051.jpg",
+            "source_url": "https://drive.google.com/file/d/1X5dCEF7dxG3AgcU3MUGBEoApMFMd7elY/view?usp=drivesdk"
           }
         ]
       ]
@@ -182,22 +187,24 @@
       "rows": [
         [
           {
-            "src": "editorial/stage-3066.webp",
-            "preview": "editorial/stage-3066-preview.webp",
-            "width": 960,
-            "height": 1280,
+            "src": "editorial/stage-3066-selected.webp",
+            "preview": "editorial/stage-3066-selected-preview.webp",
+            "width": 908,
+            "height": 1211,
             "caption": "Проверка подсветки на лестнице во время отделки",
             "alt": "Проверка подсветки на лестнице во время отделки",
-            "source": "5215711862706613066.jpg"
+            "source": "5215711862706613066.jpg",
+            "source_url": "https://drive.google.com/file/d/15Ar68B34wlAFR7aNYFKUiA2p17Vwc_J6/view?usp=drivesdk"
           },
           {
-            "src": "editorial/stage-3076.webp",
-            "preview": "editorial/stage-3076-preview.webp",
-            "width": 960,
-            "height": 1280,
+            "src": "editorial/stage-3076-selected.webp",
+            "preview": "editorial/stage-3076-selected-preview.webp",
+            "width": 863,
+            "height": 1151,
             "caption": "Ступени с подсветкой и стеклянным ограждением",
             "alt": "Ступени с подсветкой и стеклянным ограждением",
-            "source": "5215711862706613076.jpg"
+            "source": "5215711862706613076.jpg",
+            "source_url": "https://drive.google.com/file/d/1jcyWH_h63RD9uPk4JPZubf1EhpYVdnPA/view?usp=drivesdk"
           }
         ]
       ]
