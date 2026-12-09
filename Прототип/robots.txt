@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://interior-brand-palette-lab.sunsetwaffle1.chatgpt.site/sitemap.xml
+Sitemap: https://vershina8848.ru/%D0%9F%D1%80%D0%BE%D1%82%D0%BE%D1%82%D0%B8%D0%BF/sitemap.xml
