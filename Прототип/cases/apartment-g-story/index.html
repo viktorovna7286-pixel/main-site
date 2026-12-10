@@ -16,10 +16,11 @@
   <meta property="og:image:alt" content="Гостиная с панорамными окнами и мягкой мебелью в защитной упаковке">
   <link rel="icon" href="../../assets/brand/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../prototype-fonts.css">
-  <link rel="stylesheet" href="../editorial.css?v=ac2017128a">
-  <script defer src="../editorial.js?v=4c10643c21"></script>
+  <link rel="stylesheet" href="../editorial.css?v=gallery-1">
+  <script defer src="../../assets/apartment-g/photos.js?v=8"></script>
+  <script defer src="../editorial.js?v=gallery-1"></script>
 </head>
-<body>
+<body data-editorial-apartment="g">
   <div class="masthead-bar">
     <header class="masthead">
       <a class="masthead-logo" href="../../index.html" aria-label="Atlas Group, главная"><img src="../../assets/brand/Atlas_Group_Logo_Light.svg" width="172" height="56" alt="Atlas Group"></a>
@@ -144,7 +145,10 @@
   </footer>
   <dialog class="image-viewer" aria-label="Фотография в полном размере">
     <form method="dialog"><button autofocus aria-label="Закрыть фотографию">×</button></form>
+    <button class="viewer-prev" type="button" aria-label="Предыдущая фотография">‹</button>
     <img alt="">
+    <button class="viewer-next" type="button" aria-label="Следующая фотография">›</button>
+    <span class="viewer-count" aria-live="polite"></span>
   </dialog>
 </body>
 </html>

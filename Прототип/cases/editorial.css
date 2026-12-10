@@ -127,3 +127,22 @@ figure a { display: block; cursor: zoom-in; }
   .frames, .story--offset .frames, .story--triptych .frames, .story--bedroom .frames, .story--quartet .frames, .related-list { grid-template-columns: minmax(0, 1fr); }
   .story--bedroom .frames img { height: var(--gallery-photo-height); }
 }
+.image-viewer .viewer-prev, .image-viewer .viewer-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.image-viewer .viewer-prev { left: .55rem; }
+.image-viewer .viewer-next { right: .55rem; }
+.image-viewer button:disabled { visibility: hidden; }
+.viewer-count {
+  position: absolute;
+  bottom: .55rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: .2rem .65rem;
+  border-radius: 1rem;
+  background: #101d2abd;
+  font-size: .85rem;
+  pointer-events: none;
+}
