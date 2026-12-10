@@ -1,6 +1,14 @@
-const apartmentFPhotos = typeof apartmentFRooms === 'undefined' ? [] : apartmentFRooms.flatMap(({ room, ids }) =>
+const apartmentFInterior = typeof apartmentFRooms === 'undefined' ? [] : apartmentFRooms.flatMap(({ room, ids }) =>
   ids.map(id => ({ id, room }))
 );
+const apartmentFFinalIds = new Set(['7153', '6746', '7192']);
+const apartmentFPhotos = [
+  ...apartmentFInterior.filter(({ id }) => !apartmentFFinalIds.has(id))
+    .map(photo => ({ ...photo, phase: 'Готовый интерьер' })),
+  ...(typeof apartmentFProcessPhotos === 'undefined' ? [] : apartmentFProcessPhotos),
+  ...apartmentFInterior.filter(({ id }) => apartmentFFinalIds.has(id))
+    .map(photo => ({ ...photo, phase: 'Финальные детали' }))
+];
 const caseDescriptions = {
   'upper-bathroom-wide': 'Верхний санузел: светлая ниша и отделка душевой',
   'bathroom-retouched': 'Раковина и душевая в отражении',
@@ -13,8 +21,11 @@ const caseDescriptions = {
   '7126-retouched': 'Раковина и овальное зеркало'
 };
 
-function bindCase(caseDialog, caseLinks, photos, caseAssets, descriptions = {}, assetQuery = '') {
-  const caseImage = caseDialog.querySelector('.f-case-stage img');
+function bindCase(caseDialog, caseLinks, photos, caseAssets, descriptions = {}, assetQuery = '', sequential = false) {
+  const stage = caseDialog.querySelector('.f-case-stage');
+  const caseImage = stage.querySelector('img');
+  const prev = caseDialog.querySelector('[data-case-prev]');
+  const next = caseDialog.querySelector('[data-case-next]');
   const caseThumbs = caseDialog.querySelector('.f-case-thumbs');
   const caseCounter = caseDialog.querySelector('.f-case-counter');
   const caseRoom = caseDialog.querySelector('.f-case-room');
@@ -28,7 +39,7 @@ function bindCase(caseDialog, caseLinks, photos, caseAssets, descriptions = {}, 
     button.type = 'button';
     button.className = 'f-case-thumb';
     button.setAttribute('aria-label', describePhoto(photo, index));
-    thumb.src = photo.thumb || caseAssets + photo.id + '-thumb.webp' + assetQuery;
+    thumb.src = photo.thumb || caseAssets + (photo.preview || photo.id + '-thumb.webp') + assetQuery;
     thumb.alt = '';
     thumb.loading = 'lazy';
     thumb.decoding = 'async';
@@ -45,6 +56,10 @@ function bindCase(caseDialog, caseLinks, photos, caseAssets, descriptions = {}, 
     caseImage.alt = describePhoto(photo, caseIndex);
     caseImage.src = photo.src || caseAssets + photo.id + '.webp' + assetQuery;
     caseCounter.textContent = (caseIndex + 1) + ' / ' + photos.length;
+    if (sequential) {
+      prev.disabled = caseIndex === 0;
+      next.disabled = caseIndex === photos.length - 1;
+    }
     const currentThumb = caseButtons[caseIndex];
     currentThumb.setAttribute('aria-current', 'true');
     const bounds = caseThumbs.getBoundingClientRect();
@@ -59,7 +74,9 @@ function bindCase(caseDialog, caseLinks, photos, caseAssets, descriptions = {}, 
   }
 
   function movePhoto(offset) {
-    showCasePhoto((caseIndex + offset + photos.length) % photos.length);
+    const index = caseIndex + offset;
+    if (sequential && (index < 0 || index >= photos.length)) return;
+    showCasePhoto((index + photos.length) % photos.length);
   }
 
   function renderThumbnails() {
@@ -87,7 +104,7 @@ function bindCase(caseDialog, caseLinks, photos, caseAssets, descriptions = {}, 
     opener = link;
     renderThumbnails();
     caseDialog.showModal();
-    showCasePhoto(caseIndex);
+    showCasePhoto(sequential ? 0 : caseIndex);
   }
 
   if (caseDialog instanceof HTMLDialogElement) {
@@ -102,8 +119,23 @@ function bindCase(caseDialog, caseLinks, photos, caseAssets, descriptions = {}, 
     renderThumbnails();
     showCasePhoto(caseIndex);
   }
-  caseDialog.querySelector('[data-case-prev]').addEventListener('click', () => movePhoto(-1));
-  caseDialog.querySelector('[data-case-next]').addEventListener('click', () => movePhoto(1));
+  prev.addEventListener('click', () => movePhoto(-1));
+  next.addEventListener('click', () => movePhoto(1));
+  if (sequential) {
+    let start;
+    stage.addEventListener('touchstart', event => {
+      start = event.touches.length === 1 ? event.touches[0] : null;
+    }, { passive: true });
+    stage.addEventListener('touchend', event => {
+      if (!start) return;
+      const end = event.changedTouches[0];
+      const dx = end.clientX - start.clientX;
+      const dy = end.clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.5) movePhoto(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    stage.addEventListener('touchcancel', () => { start = null; });
+  }
   caseDialog.addEventListener('keydown', event => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
@@ -116,10 +148,10 @@ function bindCase(caseDialog, caseLinks, photos, caseAssets, descriptions = {}, 
 const apartmentFDialog = document.getElementById('apartment-f-dialog');
 if (apartmentFDialog && apartmentFPhotos.length) {
   bindCase(apartmentFDialog, document.querySelectorAll('[data-case][aria-controls="apartment-f-dialog"]'),
-    apartmentFPhotos, 'assets/apartment-f/gallery/', caseDescriptions);
+    apartmentFPhotos, 'assets/apartment-f/gallery/', caseDescriptions, '', true);
 }
 const apartmentGDialog = document.getElementById('apartment-g-dialog');
 if (apartmentGDialog && typeof apartmentGPhotos !== 'undefined') {
   bindCase(apartmentGDialog, document.querySelectorAll('[data-case][aria-controls="apartment-g-dialog"]'),
-    apartmentGPhotos, apartmentGDialog.dataset.caseAssets || 'assets/apartment-g/', {}, '?v=5');
+    apartmentGPhotos, apartmentGDialog.dataset.caseAssets || 'assets/apartment-g/', {}, '?v=5', true);
 }
