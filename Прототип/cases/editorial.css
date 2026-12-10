@@ -146,3 +146,33 @@ figure a { display: block; cursor: zoom-in; }
   font-size: .85rem;
   pointer-events: none;
 }
+.cover figure:has(.cover-gallery-controls) img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #101d2a;
+}
+.cover-gallery-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .85rem;
+  margin-top: .75rem;
+}
+.cover-gallery-controls button {
+  min-width: 46px;
+  min-height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: #182b40;
+  color: #fff;
+  font: 1.75rem/1 Arial, sans-serif;
+  cursor: pointer;
+}
+.cover-gallery-controls button:disabled {
+  opacity: .46;
+  cursor: default;
+}
+.cover-count { min-width: 4.5rem; text-align: center; }

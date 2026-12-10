@@ -16,6 +16,7 @@ if (viewer?.showModal) {
   };
   const existing = new Set(photos.map(photo => imageKey(photo.src)));
   const extraPhotos = [];
+  const earlierPhotos = [];
   if (apartment === 'f' && typeof apartmentFRooms !== 'undefined') {
     for (const { room, ids } of apartmentFRooms) {
       for (const id of ids) {
@@ -24,24 +25,26 @@ if (viewer?.showModal) {
     }
   }
   if (apartment === 'g' && typeof apartmentGPhotos !== 'undefined') {
-    for (const photo of apartmentGPhotos.filter(({ phase }) => phase === 'С мебелью')) {
-      extraPhotos.push({ src: `../../assets/apartment-g/${photo.id}.webp`, alt: photo.description });
+    for (const photo of apartmentGPhotos) {
+      const group = photo.phase === 'С мебелью' ? extraPhotos : earlierPhotos;
+      group.push({ src: `../../assets/apartment-g/${photo.id}.webp`, alt: photo.description });
     }
   }
-  const additional = extraPhotos.filter(photo => {
+  function uniquePhoto(photo) {
     const key = imageKey(photo.src);
     if (existing.has(key)) return false;
     existing.add(key);
     return true;
-  });
+  }
+  const additional = extraPhotos.filter(uniquePhoto);
   photos.splice(finishedIndex < 0 ? photos.length : finishedIndex, 0, ...additional);
+  photos.push(...earlierPhotos.filter(uniquePhoto));
   let index = 0;
-  let start;
 
   function showPhoto(position) {
     if (position < 0 || position >= photos.length) return;
     index = position;
-    fullImage.src = photos[index].src;
+    fullImage.src = new URL(photos[index].src, location.href).href;
     fullImage.alt = photos[index].alt;
     previous.disabled = index === 0;
     next.disabled = index === photos.length - 1;
@@ -53,7 +56,7 @@ if (viewer?.showModal) {
     if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
     event.preventDefault();
-    showPhoto(photos.findIndex(photo => photo.src === link.href));
+    showPhoto(link === coverLink ? coverIndex : photos.findIndex(photo => photo.src === link.href));
     viewer.showModal();
   });
 
@@ -64,18 +67,56 @@ if (viewer?.showModal) {
     event.preventDefault();
     showPhoto(index + (event.key === 'ArrowLeft' ? -1 : 1));
   });
-  fullImage.addEventListener('touchstart', event => {
-    start = event.touches.length === 1 ? event.touches[0] : null;
-  }, { passive: true });
-  fullImage.addEventListener('touchend', event => {
-    if (!start) return;
-    const touch = event.changedTouches[0];
-    const dx = touch.clientX - start.clientX;
-    const dy = touch.clientY - start.clientY;
-    start = null;
-    if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.5) showPhoto(index + (dx < 0 ? 1 : -1));
-  }, { passive: true });
-  fullImage.addEventListener('touchcancel', () => { start = null; });
+  function bindSwipe(element, step) {
+    let start;
+    element.addEventListener('touchstart', event => {
+      start = event.touches.length === 1 ? event.touches[0] : null;
+    }, { passive: true });
+    element.addEventListener('touchend', event => {
+      if (!start) return;
+      const touch = event.changedTouches[0];
+      const dx = touch.clientX - start.clientX;
+      const dy = touch.clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    element.addEventListener('touchcancel', () => { start = null; });
+  }
+
+  bindSwipe(fullImage, offset => showPhoto(index + offset));
+
+  const coverLink = document.querySelector('#object a[data-enlarge]');
+  const coverImage = coverLink.querySelector('img');
+  const cover = coverLink.closest('figure');
+  const coverPrevious = cover.querySelector('.cover-prev');
+  const coverNext = cover.querySelector('.cover-next');
+  const coverCount = cover.querySelector('.cover-count');
+  const coverCaption = cover.querySelector('figcaption');
+  const originalCaption = coverCaption.textContent;
+  const originalSrcset = coverImage.getAttribute('srcset');
+  let coverIndex = 0;
+
+  function showCover(position) {
+    if (position < 0 || position >= photos.length) return;
+    coverIndex = position;
+    const photo = photos[position];
+    coverImage.removeAttribute('srcset');
+    coverImage.src = photo.src;
+    if (position === 0 && originalSrcset) coverImage.setAttribute('srcset', originalSrcset);
+    coverImage.alt = photo.alt;
+    coverCaption.textContent = position === 0 ? originalCaption : photo.alt;
+    coverLink.href = photo.src;
+    coverLink.setAttribute('aria-label', `Увеличить фото. ${photo.alt}`);
+    coverPrevious.disabled = position === 0;
+    coverNext.disabled = position === photos.length - 1;
+    coverCount.textContent = `${position + 1} / ${photos.length}`;
+  }
+
+  coverCount.textContent = `1 / ${photos.length}`;
+  coverPrevious.addEventListener('click', () => showCover(coverIndex - 1));
+  coverNext.addEventListener('click', () => showCover(coverIndex + 1));
+  bindSwipe(coverImage, offset => showCover(coverIndex + offset));
+
   viewer.addEventListener('click', (event) => {
     if (event.target === viewer) viewer.close();
   });
