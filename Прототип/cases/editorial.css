@@ -41,13 +41,9 @@ p, figure { margin: 0; }
 .label { display: flex; align-items: center; gap: .65rem; font-size: .72rem; font-weight: 600; letter-spacing: .10em; text-transform: uppercase; margin-bottom: .85rem; }
 .label::before { content: ""; width: .72rem; aspect-ratio: 1; background: currentColor; mask: url(../assets/brand/atlas-symbol.svg) center / contain no-repeat; flex: none; }
 .cover figure img, .frames img { width: 100%; }
+.frames img { height: auto; }
+.frames { align-items: start; }
 .cover figure img, .frames img, .related-list img { border-radius: var(--photo-radius); }
-.frames img { height: var(--gallery-photo-height); object-fit: cover; }
-#details .frames img { height: auto; aspect-ratio: 3 / 4; }
-#details .frames img[src$="/IMG_6998.webp"] { object-position: center 65%; }
-#process-2 .frames figure:last-child img { object-position: center 53%; }
-.frames img[src$="/g-floor-check.webp"] { object-position: center top; }
-.frames img[src$="/IMG_6812.webp"] { object-position: 64% bottom; }
 figcaption { margin-top: .55rem; font-size: .8rem; }
 figure a { display: block; cursor: zoom-in; }
 .chapter { padding-block: clamp(3rem, 6vw, 6rem); scroll-margin-top: var(--masthead-height); }
@@ -80,14 +76,10 @@ figure a { display: block; cursor: zoom-in; }
 .story--wide .frames { grid-template-columns: minmax(0, 1fr); }
 .story--wide { max-width: 1080px; }
 #status .story--wide { max-width: none; }
-#status .frames img { height: auto; }
 .story--offset .frames { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); align-items: center; }
 .story--triptych .frames { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .story--bedroom .frames { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
 .story--bedroom .frames figure:first-child { grid-column: 1 / -1; }
-.story--bedroom .frames img { height: clamp(400px, 44vw, 650px); }
-.story--bedroom .frames figure:first-child img { object-position: center bottom; }
-.story--bedroom .frames figure:nth-child(2) img { object-position: 64% center; }
 .story--quartet .frames { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .story--pair .frames { max-width: 900px; }
 .story--feature { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: clamp(1.15rem, 6vw, 7rem); align-items: center; }
@@ -125,7 +117,6 @@ figure a { display: block; cursor: zoom-in; }
   .facts { grid-template-columns: minmax(0, 1fr); }
   .cover .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; font-size: .88rem; }
   .frames, .story--offset .frames, .story--triptych .frames, .story--bedroom .frames, .story--quartet .frames, .related-list { grid-template-columns: minmax(0, 1fr); }
-  .story--bedroom .frames img { height: var(--gallery-photo-height); }
 }
 .image-viewer .viewer-prev, .image-viewer .viewer-next {
   position: absolute;
@@ -152,7 +143,9 @@ figure a { display: block; cursor: zoom-in; }
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: contain;
-  background: #101d2a;
+  background: rgb(247 251 252 / 42%);
+  backdrop-filter: blur(20px) saturate(115%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 54%);
 }
 .cover-gallery-controls {
   display: flex;

@@ -5,16 +5,15 @@ if (viewer?.showModal) {
   const next = viewer.querySelector('.viewer-next');
   const count = viewer.querySelector('.viewer-count');
   const links = [...document.querySelectorAll('a[data-enlarge]')];
-  const photos = links.map(link => ({ src: link.href, alt: link.querySelector('img').alt }));
+  const asPhoto = link => ({ src: link.href, alt: link.querySelector('img').alt });
+  const finished = links.filter(link => !link.closest('#process')).map(asPhoto);
+  const process = links.filter(link => link.closest('#process')).map(asPhoto);
   const apartment = document.body.dataset.editorialApartment;
-  const finishedIndex = links.findIndex(link =>
-    link.closest('#process')
-  );
   const imageKey = (src) => {
     const name = new URL(src, location.href).pathname.split('/').pop();
     return name.replace(/^(IMG_\d+|\d+)(?:[-.].*)$/, '$1');
   };
-  const existing = new Set(photos.map(photo => imageKey(photo.src)));
+  const existing = new Set(finished.map(photo => imageKey(photo.src)));
   const extraPhotos = [];
   const earlierPhotos = [];
   if (apartment === 'f' && typeof apartmentFRooms !== 'undefined') {
@@ -36,9 +35,11 @@ if (viewer?.showModal) {
     existing.add(key);
     return true;
   }
-  const additional = extraPhotos.filter(uniquePhoto);
-  photos.splice(finishedIndex < 0 ? photos.length : finishedIndex, 0, ...additional);
-  photos.push(...earlierPhotos.filter(uniquePhoto));
+  finished.push(...extraPhotos.filter(uniquePhoto));
+  existing.clear();
+  process.forEach(photo => existing.add(imageKey(photo.src)));
+  process.push(...earlierPhotos.filter(uniquePhoto));
+  let photos = finished;
   let index = 0;
 
   function showPhoto(position) {
@@ -55,8 +56,12 @@ if (viewer?.showModal) {
     const link = event.target.closest('a[data-enlarge]');
     if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
+    const gallery = link.closest('#process') ? process : finished;
+    const position = link === coverLink ? coverIndex : gallery.findIndex(photo => photo.src === link.href);
+    if (position < 0) return;
     event.preventDefault();
-    showPhoto(link === coverLink ? coverIndex : photos.findIndex(photo => photo.src === link.href));
+    photos = gallery;
+    showPhoto(position);
     viewer.showModal();
   });
 
@@ -97,9 +102,9 @@ if (viewer?.showModal) {
   let coverIndex = 0;
 
   function showCover(position) {
-    if (position < 0 || position >= photos.length) return;
+    if (position < 0 || position >= finished.length) return;
     coverIndex = position;
-    const photo = photos[position];
+    const photo = finished[position];
     coverImage.removeAttribute('srcset');
     coverImage.src = photo.src;
     if (position === 0 && originalSrcset) coverImage.setAttribute('srcset', originalSrcset);
@@ -108,11 +113,11 @@ if (viewer?.showModal) {
     coverLink.href = photo.src;
     coverLink.setAttribute('aria-label', `Увеличить фото. ${photo.alt}`);
     coverPrevious.disabled = position === 0;
-    coverNext.disabled = position === photos.length - 1;
-    coverCount.textContent = `${position + 1} / ${photos.length}`;
+    coverNext.disabled = position === finished.length - 1;
+    coverCount.textContent = `${position + 1} / ${finished.length}`;
   }
 
-  coverCount.textContent = `1 / ${photos.length}`;
+  coverCount.textContent = `1 / ${finished.length}`;
   coverPrevious.addEventListener('click', () => showCover(coverIndex - 1));
   coverNext.addEventListener('click', () => showCover(coverIndex + 1));
   bindSwipe(coverImage, offset => showCover(coverIndex + offset));
