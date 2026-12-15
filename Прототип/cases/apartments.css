@@ -15,3 +15,7 @@
 .case-fallback h2 { color: inherit; margin-block: 1.5rem .75rem; }
 .case-fallback .photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 1rem; }
 .case-fallback img { display: block; width: 100%; height: auto; }
+
+.case-page .f-case-stage img, .case-page .f-case-thumb img { object-fit: contain; }
+.case-page .f-case-stage { max-height: 64svh; }
+.case-page .photos img { height: min(44svh, 380px); object-fit: contain; }

@@ -1,8 +1,8 @@
 for (const frames of document.querySelectorAll('.frames')) {
   const figures = [...frames.children];
-  if (figures.length < 2 || !figures.every(figure => figure.matches('figure'))) continue;
+  if (!figures.length || !figures.every(figure => figure.matches('figure'))) continue;
   const story = frames.closest('.story');
-  if (story?.matches('.story--wide, .story--feature')) continue;
+
 
   const ratios = new Map(figures.map(figure => {
     const image = figure.querySelector('img');
@@ -18,14 +18,11 @@ for (const frames of document.querySelectorAll('.frames')) {
   }
   frames.classList.add('frames--rows');
   for (const figuresInRow of rows) {
-    if (figuresInRow.length === 1) {
-      frames.append(figuresInRow[0]);
-      continue;
-    }
-
     const row = document.createElement('div');
     row.className = 'frames--balanced';
     const proportions = figuresInRow.map(figure => ratios.get(figure));
+    row.classList.toggle('portrait-pair', proportions.length === 2 && proportions.every(r => r < 1));
+    figuresInRow.forEach((figure, i) => figure.style.setProperty('--ratio', proportions[i]));
     row.style.setProperty('--photo-tracks', proportions.map(ratio => `minmax(0, ${ratio}fr)`).join(' '));
     row.style.setProperty('--ratios-sum', String(proportions.reduce((sum, ratio) => sum + ratio, 0)));
     row.style.setProperty('--gap-count', String(figuresInRow.length - 1));
@@ -72,7 +69,7 @@ if (viewer?.showModal) {
     return true;
   }
   finished.push(...extraPhotos.filter(uniquePhoto));
-  existing.clear();
+  // Keep the retouched version when a room also appears in the progress list.
   process.forEach(photo => existing.add(imageKey(photo.src)));
   process.push(...earlierPhotos.filter(uniquePhoto));
   let photos = finished;

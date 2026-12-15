@@ -183,3 +183,26 @@ figure a { display: block; cursor: zoom-in; }
   cursor: default;
 }
 .cover-count { min-width: 4.5rem; text-align: center; }
+
+/* Reserve room for sticky navigation and captions. */
+:root { --frame-limit: min(74svh, max(110px, 100svh - var(--masthead-height) - 6rem)); }
+.frames--balanced { --row-height: var(--frame-limit); }
+.frames--balanced figure { min-width: 0; overflow-wrap: anywhere; }
+.frames--balanced img { aspect-ratio: var(--ratio); height: auto; object-fit: contain; }
+.cover figure:has(.cover-gallery-controls) img {
+  max-height: max(100px, calc(var(--frame-limit) - 4rem));
+}
+.related-list img { object-fit: contain; aspect-ratio: auto; height: min(28vw, 42svh); }
+@media (max-width:760px) {
+  .frames--balanced figure {
+    width: min(100%, calc(var(--ratio) * var(--frame-limit)));
+    margin-inline: auto;
+  }
+  .frames--balanced figcaption { font-size: .79rem; line-height: 1.4; }
+}
+@media (min-width:370px) and (max-width:760px) {
+  .frames--balanced.portrait-pair {
+    grid-template-columns: var(--photo-tracks);
+    width: min(100%, calc(var(--frame-limit) * var(--ratios-sum) + var(--row-gap)));
+  }
+}
