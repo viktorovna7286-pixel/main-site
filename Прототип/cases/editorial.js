@@ -1,3 +1,39 @@
+for (const frames of document.querySelectorAll('.frames')) {
+  const figures = [...frames.children];
+  if (figures.length < 2 || !figures.every(figure => figure.matches('figure'))) continue;
+  const story = frames.closest('.story');
+  if (story?.matches('.story--wide, .story--feature')) continue;
+
+  const ratios = new Map(figures.map(figure => {
+    const image = figure.querySelector('img');
+    return [figure, Number(image?.getAttribute('width')) / Number(image?.getAttribute('height'))];
+  }));
+  if (![...ratios.values()].every(ratio => Number.isFinite(ratio) && ratio > 0)) continue;
+
+  const columns = story?.matches('.story--quartet') ? 4 : story?.matches('.story--triptych') ? 3 : 2;
+  const firstDetail = story?.matches('.story--bedroom') ? 1 : 0;
+  const rows = firstDetail ? [figures.slice(0, firstDetail)] : [];
+  for (let index = firstDetail; index < figures.length; index += columns) {
+    rows.push(figures.slice(index, index + columns));
+  }
+  frames.classList.add('frames--rows');
+  for (const figuresInRow of rows) {
+    if (figuresInRow.length === 1) {
+      frames.append(figuresInRow[0]);
+      continue;
+    }
+
+    const row = document.createElement('div');
+    row.className = 'frames--balanced';
+    const proportions = figuresInRow.map(figure => ratios.get(figure));
+    row.style.setProperty('--photo-tracks', proportions.map(ratio => `minmax(0, ${ratio}fr)`).join(' '));
+    row.style.setProperty('--ratios-sum', String(proportions.reduce((sum, ratio) => sum + ratio, 0)));
+    row.style.setProperty('--gap-count', String(figuresInRow.length - 1));
+    row.append(...figuresInRow);
+    frames.append(row);
+  }
+}
+
 const viewer = document.querySelector('.image-viewer');
 if (viewer?.showModal) {
   const fullImage = viewer.querySelector('img');
