@@ -13,7 +13,6 @@ try {
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') lead_reply(['error' => 'Method not allowed'], 405);
     $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
     if ($origin !== '' && parse_url($origin, PHP_URL_HOST) !== parse_url('https://' . ($_SERVER['HTTP_HOST'] ?? ''), PHP_URL_HOST)) lead_reply(['error' => 'Origin not allowed'], 403);
-    if (!leads_ready($settings)) lead_reply(['error' => 'Приём заявок ещё не настроен. Позвоните нам: +7 999 636-86-98.'], 503);
     $raw = file_get_contents('php://input', false, null, 0, 8193);
     if (strlen($raw) > 8192) lead_reply(['error' => 'Слишком много данных.'], 413);
     $input = json_decode($raw, true);
@@ -35,6 +34,7 @@ try {
         $lead += ['id' => strtoupper(bin2hex(random_bytes(5))), 'created_at' => gmdate('c'), 'status' => 'new', 'telegram_sent' => false];
         leads_write($path, $lead);
         try {
+            if (!leads_ready($settings)) throw new RuntimeException("Notifications not configured");
             leads_notify($lead, $settings);
             $lead['telegram_sent'] = true;
             leads_write($path, $lead);
@@ -47,3 +47,4 @@ try {
     error_log('Lead request failed');
     lead_reply(['error' => 'Не удалось сохранить заявку. Попробуйте ещё раз или позвоните: +7 999 636-86-98.'], 500);
 }
+

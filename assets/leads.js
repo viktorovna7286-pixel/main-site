@@ -3,7 +3,7 @@
     var form = document.getElementById('lead-form');
     var hint = document.getElementById('lead-form-hint');
     if (!form) return;
-    var ready = fetch('/leads-api.php', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (data) { return data.ready === true; }).catch(function () { return false; });
+
     var requestId = newRequestId();
     var sending = false;
     function newRequestId() { return window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2) + '-8848'; }
@@ -28,15 +28,6 @@
         var button = form.querySelector('[type="submit"]');
         sending = true; button.disabled = true; button.textContent = 'Отправляем…';
         try {
-            if (!(await ready)) {
-                var lines = ['Заявка с сайта vershina8848.ru:', 'Имя: ' + data.name, 'Телефон: ' + data.phone];
-                if (data.service) lines.push('Услуга: ' + data.service);
-                if (data.address) lines.push('Адрес: ' + data.address);
-                if (data.area) lines.push('Площадь: ' + data.area + ' м²');
-                if (productLabel) lines.push('Кондиционер: ' + productLabel);
-                location.assign('https://wa.me/79996368698?text=' + encodeURIComponent(lines.join('\n')));
-                return;
-            }
             data.request_id = requestId;
             var controller = new AbortController();
             var timeout = setTimeout(function () { controller.abort(); }, 20000);
@@ -56,3 +47,4 @@
         }
     });
 })();
+
