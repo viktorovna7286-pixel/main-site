@@ -62,7 +62,7 @@ try {
                     $ref = leads_ref($entries[$id]['record']);
                     if (in_array($action, ['book', 'move'], true)) {
                         leads_write($pendingPath, ['action' => $action, 'id' => $id]);
-                        $send('Заявка ' . $ref . '. Введите дату и время по Москве, например 2027-01-15 14:00 60. Последнее число — минуты.');
+                        $send('Заявка ' . $ref . '. Напишите дату и время по Москве, например «12 февраля в 17:30» или «15.01 в 14:05». Для монтажа по умолчанию 3 часа, для остальных услуг 1 час. Можно указать «на 2 часа».');
                     } elseif (in_array($action, ['done', 'cancel'], true)) {
                         $markup = json_encode(['inline_keyboard' => [[['text' => 'Подтвердить', 'callback_data' => 'bk:confirm-' . $action . ':' . $id]]]], JSON_UNESCAPED_UNICODE);
                         $send(($action === 'done' ? 'Завершить' : 'Отменить') . ' запись ' . $ref . '?', $markup);
@@ -82,9 +82,17 @@ try {
                 } else {
                     $pending = leads_read($pendingPath);
                     if (!empty($pending['action']) && !empty($pending['id'])) {
-                        $reply = booking_command('/' . $pending['action'] . ' ' . $pending['id'] . ' ' . trim($text));
-                        $send($reply);
-                        if (str_starts_with($reply, 'Запись ')) leads_write($pendingPath, []);
+                        $entries = booking_records();
+                        $record = $entries[$pending['id']]['record'] ?? [];
+                        $default = str_contains($record['service'] ?? '', 'Монтаж') ? 180 : 60;
+                        $parsed = booking_parse_datetime($text, $default);
+                        if (!$parsed) {
+                            $send('Не удалось распознать будущую дату и время. Например: 12 февраля в 17:30 или 15.01 в 14:05 на 2 часа.');
+                        } else {
+                            $reply = booking_command('/' . $pending['action'] . ' ' . $pending['id'] . ' ' . $parsed['start'] . ' ' . $parsed['duration']);
+                            $send($reply);
+                            if (str_starts_with($reply, 'Запись ')) leads_write($pendingPath, []);
+                        }
                     }
                 }
             }
