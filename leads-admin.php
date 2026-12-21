@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-require __DIR__ . '/leads-lib.php';
+require __DIR__ . '/booking-lib.php';
 ini_set('session.use_strict_mode', '1');
 session_set_cookie_params(['httponly' => true, 'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off', 'samesite' => 'Strict', 'path' => '/']);
 session_start();
@@ -46,6 +46,20 @@ try {
             $settings = leads_settings();
             $settings['chat_id'] = $id; $settings['chat_name'] = $_SESSION['lead_chats'][$id]; $settings['enabled'] = true;
             leads_write(leads_dir() . '/telegram.json', $settings); $message = 'Telegram подключён. Уведомления будут приходить при новых заявках.';
+        } elseif ($action === 'enable_booking') {
+            $settings = leads_settings();
+            if (!leads_ready($settings) || !ctype_digit((string)$settings['chat_id'])) throw new RuntimeException('Сначала подключите личный чат Telegram.');
+            $info = leads_telegram($settings['token'], 'getWebhookInfo')['result'];
+            $url = 'https://vershina8848.ru/booking-webhook.php';
+            if (!empty($info['url']) && $info['url'] !== $url) throw new RuntimeException('У бота уже настроен другой webhook. Подключение остановлено.');
+            $cfg = booking_config();
+            $cfg['webhook_secret'] ??= bin2hex(random_bytes(32));
+            $cfg['feed_key'] ??= bin2hex(random_bytes(32));
+            leads_write(leads_dir() . '/booking-config.json', $cfg);
+            leads_telegram($settings['token'], 'setWebhook', ['url' => $url, 'secret_token' => $cfg['webhook_secret'], 'allowed_updates' => json_encode(['message'])]);
+            $cfg['enabled'] = true;
+            leads_write(leads_dir() . '/booking-config.json', $cfg);
+            $message = 'Управление записями подключено. В Telegram отправьте /help.';
         } elseif (in_array($action, ['status', 'retry'], true)) {
             $id = (string)($_POST['id'] ?? '');
             if (!preg_match('/^[A-F0-9]{10}$/D', $id)) throw new RuntimeException('Неверный номер заявки.');
@@ -98,6 +112,16 @@ $csrf = '<input type="hidden" name="csrf" value="' . h($_SESSION['csrf_leads']) 
 <p>Откройте <a href="https://t.me/<?= h($settings['username']) ?>" target="_blank" rel="noopener">@<?= h($settings['username']) ?></a> и нажмите «Старт».</p>
 <form method="post"><?= $csrf ?><button name="action" value="chats">Найти чаты</button></form>
 <?php foreach ($chats as $id => $name): ?><form method="post" style="margin-top:12px"><?= $csrf ?><input type="hidden" name="chat_id" value="<?= h($id) ?>"><button name="action" value="connect">Подключить: <?= h($name ?: $id) ?></button></form><?php endforeach ?>
+<?php endif ?></section>
+<section><h2>Календарь «Вершина»</h2>
+<?php $booking = booking_config(); ?>
+<?php if (!empty($booking['enabled']) && !empty($booking['feed_key'])): ?>
+<p class="badge">Управление подключено. В Telegram отправьте /help.</p>
+<p>Закрытая ссылка для подписки в календаре iPhone. Содержит адреса записей. Не передавайте её посторонним.</p>
+<input readonly aria-label="Закрытая ссылка календаря" value="<?= h('https://vershina8848.ru/booking-calendar.php?key=' . $booking['feed_key']) ?>" onclick="this.select()">
+<?php else: ?>
+<p>Подключите управление записями к уже настроенному личному Telegram-боту. Подписку на календарь можно будет скопировать здесь.</p>
+<form method="post"><?= $csrf ?><button name="action" value="enable_booking">Подключить управление записями</button></form>
 <?php endif ?></section>
 <h2>Обращения · <?= count($records ?? []) ?></h2>
 <?php if (empty($records)): ?><p class="muted">Заявок пока нет. После подключения Telegram отправьте тестовую заявку через сайт.</p><?php endif ?>

@@ -30,7 +30,7 @@ function leads_ready(array $settings): bool {
 }
 function leads_telegram(string $token, string $method, array $payload = []): array {
     if (!preg_match('/^\d{5,16}:[A-Za-z0-9_-]{20,100}$/D', $token)) throw new RuntimeException('Некорректный токен бота');
-    if (!in_array($method, ['getMe', 'getUpdates', 'sendMessage'], true)) throw new RuntimeException('Invalid method');
+    if (!in_array($method, ['getMe', 'getUpdates', 'sendMessage', 'getWebhookInfo', 'setWebhook'], true)) throw new RuntimeException('Invalid method');
     $url = 'https://api.telegram.org/bot' . $token . '/' . $method;
     if (function_exists('curl_init')) {
         $ch = curl_init($url);
