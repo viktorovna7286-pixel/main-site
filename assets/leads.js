@@ -8,6 +8,17 @@
     var sending = false;
     function newRequestId() { return window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2) + '-8848'; }
     var params = new URLSearchParams(location.search);
+    var challenge = fetch('/leads-challenge.php', {cache: 'no-store', credentials: 'same-origin'}).then(function(r) { if (!r.ok) throw new Error('Обновите страницу.'); return r.json(); }).catch(function() { return null; });
+    function cleanUrl(raw) {
+        try { var u = new URL(raw, location.origin); return u.origin + u.pathname; } catch (_) { return ''; }
+    }
+    var attribution = {landing: cleanUrl(location.href), referrer: document.referrer ? cleanUrl(document.referrer) : ''};
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k) { attribution[k] = (params.get(k) || '').slice(0,250); });
+    try {
+        var saved = sessionStorage.getItem('lead_attribution');
+        if (saved) attribution = JSON.parse(saved);
+        else sessionStorage.setItem('lead_attribution', JSON.stringify(attribution));
+    } catch (_) {}
     ['product_id', 'btu'].forEach(function (key) {
         var input = form.querySelector('[name="' + key + '"]');
         if (input) input.value = params.get(key) || '';
@@ -28,6 +39,10 @@
         var button = form.querySelector('[type="submit"]');
         sending = true; button.disabled = true; button.textContent = 'Отправляем…';
         try {
+            var proof = await challenge;
+            if (!proof || !proof.token) throw new Error('Не удалось проверить форму. Обновите страницу.');
+            data.form_token = proof.token;
+            data.attribution = attribution;
             data.request_id = requestId;
             var controller = new AbortController();
             var timeout = setTimeout(function () { controller.abort(); }, 20000);

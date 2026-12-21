@@ -20,6 +20,13 @@ try {
     if (!empty($input['company'])) lead_reply(['error' => 'Не удалось отправить форму.'], 400);
     $requestId = $input['request_id'] ?? '';
     if (!is_string($requestId) || !preg_match('/^[a-zA-Z0-9-]{16,80}$/D', $requestId)) lead_reply(['error' => 'Обновите страницу и повторите отправку.'], 400);
+    ini_set('session.use_strict_mode', '1');
+    session_start();
+    $token = $input['form_token'] ?? '';
+    $age = time() - ($_SESSION['form_issued'] ?? 0);
+    $valid = is_string($token) && !empty($_SESSION['form_token']) && hash_equals($_SESSION['form_token'], $token) && $age >= 2 && $age <= 7200;
+    session_write_close();
+    if (!$valid) lead_reply(['error' => 'Обновите страницу и повторите отправку через несколько секунд.'], 403);
     $lead = leads_validate($input);
     // One lock covers duplicate requests and Telegram delivery for this record.
     $path = leads_dir() . '/lead-' . hash('sha256', $requestId) . '.json';

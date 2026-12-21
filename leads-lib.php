@@ -49,6 +49,15 @@ function leads_message(array $lead): string {
     foreach (['service' => 'Услуга', 'product' => 'Кондиционер', 'address' => 'Адрес', 'area' => 'Площадь, м²', 'channel' => 'Способ связи', 'task' => 'О проекте'] as $key => $label) {
         if (!empty($lead[$key])) $lines[] = $label . ': ' . $lead[$key];
     }
+    $a = $lead['attribution'] ?? [];
+    if (!empty($a)) {
+        $host = strtolower((string)parse_url($a['referrer'] ?? '', PHP_URL_HOST));
+        $search = preg_match('/(^|\.)(yandex\.[a-z.]+|google\.[a-z.]+|bing\.com|mail\.ru|duckduckgo\.com)$/i', $host);
+        $label = !empty($a['utm_source']) ? 'UTM: ' . $a['utm_source'] : ($search ? 'Поиск: ' . $host . ' (возможно SEO)' : ($host ? 'Переход: ' . $host : 'Прямой / неизвестный'));
+        $lines[] = 'Источник: ' . $label;
+        foreach (['utm_medium' => 'Канал', 'utm_campaign' => 'Кампания', 'utm_content' => 'Метка', 'utm_term' => 'Запрос UTM', 'landing' => 'Страница', 'referrer' => 'Откуда'] as $key => $title)
+            if (!empty($a[$key])) $lines[] = $title . ': ' . $a[$key];
+    }
     $lines[] = 'Заявки: https://vershina8848.ru/leads-admin.php';
     return implode("\n", $lines);
 }
@@ -77,8 +86,18 @@ function leads_validate(array $input): array {
         $out[$key] = $value;
     }
     $digits = preg_replace('/\D/', '', $out['phone']);
-    if ($out['name'] === '' || !preg_match('/^\+?[0-9 () .-]+$/D', $out['phone']) || strlen($digits) < 10 || strlen($digits) > 15) throw new InvalidArgumentException('Укажите имя и корректный телефон.');
+    if ($out['name'] === '' || $out['service'] === '' || !preg_match('/^\+?[0-9 () .-]+$/D', $out['phone']) || strlen($digits) < 10 || strlen($digits) > 15) throw new InvalidArgumentException('Укажите имя и корректный телефон.');
     if ($out['area'] !== '' && (!is_numeric($out['area']) || (float)$out['area'] <= 0 || (float)$out['area'] > 100000)) throw new InvalidArgumentException('Проверьте площадь.');
+    $services = ['Подбор и продажа кондиционера', 'Монтаж кондиционера', 'Сервис и чистка', 'Демонтаж / перенос', 'Несколько услуг'];
+    if (!in_array($out['service'], $services, true)) throw new InvalidArgumentException('Выберите услугу.');
+    $source = is_array($input['attribution'] ?? null) ? $input['attribution'] : [];
+    $out['attribution'] = [];
+    foreach (['landing', 'referrer', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as $key) {
+        $value = $source[$key] ?? '';
+        if (!is_string($value) || !preg_match('//u', $value)) continue;
+        $value = preg_replace('/[\x00-\x1F\x7F]/u', '', $value);
+        $out['attribution'][$key] = function_exists('mb_substr') ? mb_substr($value, 0, 250, 'UTF-8') : substr($value, 0, 250);
+    }
     $out['product'] = '';
     foreach (['product_id', 'btu'] as $field) if (isset($input[$field]) && !is_scalar($input[$field])) throw new InvalidArgumentException('Проверьте выбранную модель.');
     if (!empty($input['product_id'])) {
