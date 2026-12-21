@@ -4,6 +4,24 @@
     var hint = document.getElementById('lead-form-hint');
     if (!form) return;
 
+    var phone = form.elements.phone;
+    function normalizePhone() {
+        var raw = phone.value;
+        var caret = phone.selectionStart == null ? raw.length : phone.selectionStart;
+        var before = raw.slice(0, caret).replace(/\D/g, '').length;
+        var digits = raw.replace(/\D/g, '');
+        var hasPrefix = /^\s*\+7/.test(raw) || (digits.length === 11 && /^[78]/.test(digits));
+        if (hasPrefix) digits = digits.slice(1);
+        digits = digits.slice(0, 10);
+        phone.value = '+7' + digits;
+        var pos = Math.min(phone.value.length, 2 + Math.max(0, before - (hasPrefix ? 1 : 0)));
+        try { phone.setSelectionRange(pos, pos); } catch (_) {}
+    }
+    phone.addEventListener('focus', function () {
+        if (!phone.value) { phone.value = '+7'; phone.setSelectionRange(2, 2); }
+    });
+    phone.addEventListener('input', normalizePhone);
+    phone.addEventListener('blur', function () { if (phone.value === '+7') phone.value = ''; });
     var requestId = newRequestId();
     var sending = false;
     function newRequestId() { return window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2) + '-8848'; }
