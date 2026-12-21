@@ -103,7 +103,7 @@ $csrf = '<input type="hidden" name="csrf" value="' . h($_SESSION['csrf_leads']) 
 <?php if (empty($records)): ?><p class="muted">Заявок пока нет. После подключения Telegram отправьте тестовую заявку через сайт.</p><?php endif ?>
 <?php foreach ($records ?? [] as $record): ?><article>
 <header><strong>№ <?= h($record['id']) ?> · <?= h($record['name']) ?></strong><small><?= h((new DateTimeImmutable($record['created_at']))->setTimezone(new DateTimeZone('Europe/Moscow'))->format('d.m.Y H:i')) ?> МСК</small></header>
-<div class="details"><p>Телефон: <a href="tel:<?= h(preg_replace('/[^+0-9]/', '', $record['phone'])) ?>"><?= h($record['phone']) ?></a></p><p>Услуга: <?= h($record['service']) ?></p><p>Кондиционер: <?= h($record['product'] ?: 'Не выбран') ?></p><p>Адрес: <?= h($record['address'] ?: 'Не указан') ?></p><p>Площадь: <?= h($record['area'] ?: '—') ?> м²</p></div>
+<div class="details"><p>Телефон: <a href="tel:<?= h(preg_replace('/[^+0-9]/', '', $record['phone'])) ?>"><?= h($record['phone']) ?></a></p><p>Услуга: <?= h($record['service']) ?></p><p>Кондиционер: <?= h($record['product'] ?: 'Не выбран') ?></p><p>Территория: <?= h($record['region'] ?? 'Не указана') ?></p><p>Адрес: <?= h($record['address'] ?: 'Не указан') ?></p><p>Площадь: <?= h($record['area'] ?: '—') ?> м²</p></div>
 <?php if (!empty($record['attribution'])): ?><div class="details">
 <?php foreach (['utm_source'=>'Источник UTM','utm_medium'=>'Канал','utm_campaign'=>'Кампания','utm_content'=>'Метка','utm_term'=>'Запрос UTM','landing'=>'Страница','referrer'=>'Откуда'] as $key=>$label): ?>
 <?php if (!empty($record['attribution'][$key])): ?><p><?= h($label) ?>: <?= h($record['attribution'][$key]) ?></p><?php endif ?>
