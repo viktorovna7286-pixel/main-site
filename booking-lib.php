@@ -11,12 +11,18 @@ function booking_records(): array {
     }
     return $out;
 }
+function booking_resolve(string $ref): ?string {
+    foreach (booking_records() as $id => $entry) {
+        if ((string)$id === $ref || leads_ref($entry['record']) === $ref) return (string)$id;
+    }
+    return null;
+}
 function booking_time(string $value): ?DateTimeImmutable {
     $d = DateTimeImmutable::createFromFormat('!Y-m-d H:i', $value, booking_zone());
     return $d && $d->format('Y-m-d H:i') === $value ? $d : null;
 }
 function booking_help(): string {
-    return "Управление записями · Вершина\n/list — ближайшие записи\n/today — сегодня\n/book НОМЕР 2026-12-22 14:00 60 — назначить на 60 минут\n/move НОМЕР 2026-12-22 15:00 60 — перенести\n/cancel НОМЕР — отменить\n/done НОМЕР — завершить\nВремя московское. Номер берите из уведомления о заявке.";
+    return "Управление записями · Вершина\n/new — новые заявки с кнопками\n/all — последние заявки с кнопками\n/list — ближайшие записи\n/today — сегодня\n/book НОМЕР 2026-12-22 14:00 60 — назначить на 60 минут\n/move НОМЕР 2026-12-22 15:00 60 — перенести\n/cancel НОМЕР — отменить\n/done НОМЕР — завершить\nВремя московское. Номер берите из уведомления о заявке.";
 }
 function booking_command(string $text): string {
     $args = preg_split('/\s+/u', trim($text));
@@ -30,19 +36,21 @@ function booking_command(string $text): string {
             if (($b['status'] ?? '') !== 'scheduled') continue;
             $start = booking_time($b['start'] ?? '');
             if (!$start || ($cmd === '/today' ? $start->format('Y-m-d') !== $now->format('Y-m-d') : $start < $now)) continue;
-            $rows[] = $b['start'] . ' · ' . $id . ' · ' . $r['service'] . ' · ' . ($r['address'] ?? '');
+            $rows[] = $b['start'] . ' · ' . leads_ref($r) . ' · ' . $r['service'] . ' · ' . ($r['address'] ?? '');
         }
         sort($rows); return $rows ? implode("\n", array_slice($rows, 0, 8)) : 'Записей пока нет.';
     }
     if (!in_array($cmd, ['/book', '/move', '/cancel', '/done'], true)) return booking_help();
-    $id = strtoupper($args[1] ?? '');
-    if (!preg_match('/^[A-F0-9]{10}$/D', $id)) return 'Укажите номер заявки. Список команд /help';
+    $ref = strtoupper($args[1] ?? '');
+    if (!preg_match('/^(?:[0-9]{6,8}|[A-F0-9]{10})$/D', $ref)) return 'Укажите номер заявки. Список команд /help';
+    $id = booking_resolve($ref);
+    if (!$id) return 'Заявка не найдена.';
     $start = null; $duration = 0;
     if ($cmd === '/book' || $cmd === '/move') {
         $start = booking_time(($args[2] ?? '') . ' ' . ($args[3] ?? ''));
         $duration = isset($args[4]) && ctype_digit($args[4]) ? (int)$args[4] : 60;
         if (!$start || $start < new DateTimeImmutable('now', booking_zone()) || $duration < 15 || $duration > 480)
-            return 'Укажите будущие дату и время и длительность 15–480 минут. Пример /book A12B34C56D 2026-12-22 14:00 60';
+            return 'Укажите будущие дату и время и длительность 15–480 минут. Пример /book 011201 2027-01-15 14:00 60';
     }
     $global = fopen(leads_dir() . '/booking.lock', 'c+');
     if (!$global || !flock($global, LOCK_EX)) throw new RuntimeException('Lock unavailable');
@@ -53,12 +61,12 @@ function booking_command(string $text): string {
         if ($start) {
             $end = $start->modify('+' . $duration . ' minutes');
             foreach ($entries as $otherId => $other) {
-                if ($otherId === $id) continue;
+                if ((string)$otherId === $id) continue;
                 $b = $other['record']['booking'] ?? [];
                 if (($b['status'] ?? '') !== 'scheduled') continue;
                 $a = booking_time($b['start'] ?? '');
                 if ($a && $a < $end && $a->modify('+' . (int)$b['duration'] . ' minutes') > $start)
-                    return 'Это время занято заявкой ' . $otherId . '. Выберите другое.';
+                    return 'Это время занято заявкой ' . leads_ref($other['record']) . '. Выберите другое.';
             }
         }
         $lock = fopen($file . '.lock', 'c+');
@@ -67,11 +75,11 @@ function booking_command(string $text): string {
             $r = leads_read($file);
             if ($start) {
                 $r['booking'] = ['status' => 'scheduled', 'start' => $start->format('Y-m-d H:i'), 'duration' => $duration, 'sequence' => (int)($r['booking']['sequence'] ?? 0) + 1];
-                $reply = 'Запись ' . $id . ' назначена на ' . $r['booking']['start'] . ' (' . $duration . ' мин, МСК).';
+                $reply = 'Запись ' . $ref . ' назначена на ' . $r['booking']['start'] . ' (' . $duration . ' мин, МСК).';
             } else {
                 if (empty($r['booking'])) return 'У этой заявки нет записи.';
                 $r['booking']['status'] = $cmd === '/cancel' ? 'cancelled' : 'done';
-                $reply = $cmd === '/cancel' ? 'Запись ' . $id . ' отменена.' : 'Запись ' . $id . ' завершена.';
+                $reply = $cmd === '/cancel' ? 'Запись ' . $ref . ' отменена.' : 'Запись ' . $ref . ' завершена.';
             }
             leads_write($file, $r);
             return $reply;

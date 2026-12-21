@@ -30,7 +30,7 @@ function leads_ready(array $settings): bool {
 }
 function leads_telegram(string $token, string $method, array $payload = []): array {
     if (!preg_match('/^\d{5,16}:[A-Za-z0-9_-]{20,100}$/D', $token)) throw new RuntimeException('Некорректный токен бота');
-    if (!in_array($method, ['getMe', 'getUpdates', 'sendMessage', 'getWebhookInfo', 'setWebhook'], true)) throw new RuntimeException('Invalid method');
+    if (!in_array($method, ['getMe', 'getUpdates', 'sendMessage', 'getWebhookInfo', 'setWebhook', 'answerCallbackQuery'], true)) throw new RuntimeException('Invalid method');
     $url = 'https://api.telegram.org/bot' . $token . '/' . $method;
     if (function_exists('curl_init')) {
         $ch = curl_init($url);
@@ -44,8 +44,32 @@ function leads_telegram(string $token, string $method, array $payload = []): arr
     if (!is_array($result) || empty($result['ok'])) throw new RuntimeException('Telegram не ответил или отклонил запрос. Проверьте токен и нажмите «Старт» у бота.');
     return $result;
 }
+// Stable human-readable references. Day/month are Moscow time; sequence is shared across years.
+function leads_ref(array $lead): string {
+    $id = (string)$lead['id'];
+    $lock = fopen(leads_dir() . '/references.lock', 'c+');
+    if (!$lock || !flock($lock, LOCK_EX)) throw new RuntimeException('Reference lock unavailable');
+    try {
+        $path = leads_dir() . '/references.json';
+        $refs = leads_read($path);
+        if (isset($refs[$id])) return $refs[$id];
+        $date = (new DateTimeImmutable($lead['created_at']))->setTimezone(new DateTimeZone('Europe/Moscow'))->format('dm');
+        $used = array_fill_keys(array_values($refs), true);
+        for ($n = 1; ; $n++) {
+            $ref = $date . str_pad((string)$n, 2, '0', STR_PAD_LEFT);
+            if (!isset($used[$ref])) break;
+        }
+        $refs[$id] = $ref; leads_write($path, $refs); return $ref;
+    } finally { flock($lock, LOCK_UN); fclose($lock); }
+}
+function leads_keyboard(string $id): string {
+    return json_encode(['inline_keyboard' => [
+        [['text' => '📅 Назначить', 'callback_data' => 'bk:book:' . $id], ['text' => '🔄 Перенести', 'callback_data' => 'bk:move:' . $id]],
+        [['text' => '✅ Завершить', 'callback_data' => 'bk:done:' . $id], ['text' => '❌ Отменить', 'callback_data' => 'bk:cancel:' . $id]]
+    ]], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+}
 function leads_message(array $lead): string {
-    $lines = ['Новая заявка · 8848 ВЕРШИНА', '№ ' . $lead['id'], 'Имя: ' . $lead['name'], 'Телефон: ' . $lead['phone']];
+    $lines = ['Новая заявка · 8848 ВЕРШИНА', '№ ' . leads_ref($lead), 'Имя: ' . $lead['name'], 'Телефон: ' . $lead['phone']];
     foreach (['service' => 'Услуга', 'product' => 'Кондиционер', 'region' => 'Территория', 'address' => 'Адрес', 'area' => 'Площадь, м²', 'channel' => 'Способ связи', 'task' => 'О проекте'] as $key => $label) {
         if (!empty($lead[$key])) $lines[] = $label . ': ' . $lead[$key];
     }
@@ -63,7 +87,10 @@ function leads_message(array $lead): string {
 }
 function leads_notify(array $lead, array $settings, ?callable $transport = null): void {
     $send = $transport ?? 'leads_telegram';
-    $send($settings['token'], 'sendMessage', ['chat_id' => $settings['chat_id'], 'text' => leads_message($lead)]);
+    $payload = ['chat_id' => $settings['chat_id'], 'text' => leads_message($lead)];
+    $booking = leads_read(leads_dir() . '/booking-config.json');
+    if (!empty($booking['enabled'])) $payload['reply_markup'] = leads_keyboard($lead['id']);
+    $send($settings['token'], 'sendMessage', $payload);
 }
 function leads_limit(string $scope, int $max, int $seconds): bool {
     $key = hash('sha256', $scope . '|' . ($_SERVER['REMOTE_ADDR'] ?? 'unknown'));

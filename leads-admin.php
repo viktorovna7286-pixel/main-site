@@ -56,7 +56,7 @@ try {
             $cfg['webhook_secret'] ??= bin2hex(random_bytes(32));
             $cfg['feed_key'] ??= bin2hex(random_bytes(32));
             leads_write(leads_dir() . '/booking-config.json', $cfg);
-            leads_telegram($settings['token'], 'setWebhook', ['url' => $url, 'secret_token' => $cfg['webhook_secret'], 'allowed_updates' => json_encode(['message'])]);
+            leads_telegram($settings['token'], 'setWebhook', ['url' => $url, 'secret_token' => $cfg['webhook_secret'], 'allowed_updates' => json_encode(['message', 'callback_query'])]);
             $cfg['enabled'] = true;
             leads_write(leads_dir() . '/booking-config.json', $cfg);
             $message = 'Управление записями подключено. В Telegram отправьте /help.';
@@ -116,7 +116,8 @@ $csrf = '<input type="hidden" name="csrf" value="' . h($_SESSION['csrf_leads']) 
 <section><h2>Календарь «Вершина»</h2>
 <?php $booking = booking_config(); ?>
 <?php if (!empty($booking['enabled']) && !empty($booking['feed_key'])): ?>
-<p class="badge">Управление подключено. В Telegram отправьте /help.</p>
+<p class="badge">Управление подключено. В Telegram отправьте /all для заявок с кнопками.</p>
+<form method="post"><?= $csrf ?><button name="action" value="enable_booking">Обновить подключение кнопок</button></form>
 <p>Закрытая ссылка для подписки в календаре iPhone. Содержит адреса записей. Не передавайте её посторонним.</p>
 <input readonly aria-label="Закрытая ссылка календаря" value="<?= h('https://vershina8848.ru/booking-calendar.php?key=' . $booking['feed_key']) ?>" onclick="this.select()">
 <?php else: ?>
