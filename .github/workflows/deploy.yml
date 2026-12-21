@@ -8,6 +8,10 @@ on:
       - 'Прототип/**'
       - '.github/workflows/deploy-atlas.yml'
       - 'ATLAS-DEPLOY.md'
+      - '.github/**'
+      - '.agents/**'
+      - '.codex/**'
+      - 'VERSHINA-SMM.md'
 
 permissions:
   contents: read
@@ -35,5 +39,7 @@ jobs:
             **/.git*
             **/.git*/**
             .github/**
+            .agents/**
+            .codex/**
             Прототип/**
-            ATLAS-DEPLOY.md
+            VERSHINA-SMM.md
