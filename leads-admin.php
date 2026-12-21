@@ -10,7 +10,7 @@ header('X-Robots-Tag: noindex, nofollow');
 header('X-Frame-Options: DENY');
 function h($text): string { return htmlspecialchars((string)$text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 $_SESSION['csrf_leads'] ??= bin2hex(random_bytes(24));
-$error = ''; $message = ''; $chats = [];
+$error = $_SESSION['lead_flash']['error'] ?? ''; $message = $_SESSION['lead_flash']['message'] ?? ''; unset($_SESSION['lead_flash']); $chats = [];
 $statuses = ['new' => 'Новая', 'contacted' => 'Связались', 'survey' => 'Замер', 'installation' => 'Монтаж', 'done' => 'Завершена'];
 try {
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -44,9 +44,8 @@ try {
             $id = (string)($_POST['chat_id'] ?? '');
             if (!isset($_SESSION['lead_chats'][$id])) throw new RuntimeException('Сначала найдите и выберите свой чат.');
             $settings = leads_settings();
-            leads_telegram($settings['token'], 'sendMessage', ['chat_id' => $id, 'text' => '8848 ВЕРШИНА: уведомления подключены. Новые заявки с сайта будут приходить сюда.']);
             $settings['chat_id'] = $id; $settings['chat_name'] = $_SESSION['lead_chats'][$id]; $settings['enabled'] = true;
-            leads_write(leads_dir() . '/telegram.json', $settings); $message = 'Telegram подключён. Тестовое сообщение отправлено.';
+            leads_write(leads_dir() . '/telegram.json', $settings); $message = 'Telegram подключён. Уведомления будут приходить при новых заявках.';
         } elseif (in_array($action, ['status', 'retry'], true)) {
             $id = (string)($_POST['id'] ?? '');
             if (!preg_match('/^[A-F0-9]{10}$/D', $id)) throw new RuntimeException('Неверный номер заявки.');
@@ -75,6 +74,10 @@ try {
     usort($records, static fn($a, $b) => strcmp($b['created_at'], $a['created_at']));
     $chats = $_SESSION['lead_chats'] ?? [];
 } catch (Throwable $e) { $error = $e->getMessage(); }
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $_SESSION['lead_flash'] = ['error' => $error, 'message' => $message];
+    header('Location: leads-admin.php', true, 303); exit;
+}
 $authorized = !empty($_SESSION['catalog_admin']);
 $csrf = '<input type="hidden" name="csrf" value="' . h($_SESSION['csrf_leads']) . '">';
 ?>
