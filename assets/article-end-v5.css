@@ -110,3 +110,47 @@
   .blog-page .related-grid .related-card img { width: 88px; min-height: 72px; max-height: 90px; }
   .blog-page .card-art { height: 165px; }
 }
+
+/* Blog questions use the same visual treatment as the homepage FAQ. */
+.blog-page .article section > details {
+  border: 0;
+  border-top: 1px solid rgba(255,255,255,.09);
+  border-radius: 0;
+  padding: 0;
+}
+.blog-page .article section > details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 1.1rem 0;
+  color: #fff;
+  font-family: 'Manrope', sans-serif;
+  font-size: .95rem;
+  font-weight: 600;
+  list-style: none;
+}
+.blog-page .article section > details > summary::-webkit-details-marker { display: none; }
+.blog-page .article section > details > summary::after {
+  content: "";
+  width: 1.25rem;
+  height: 1.25rem;
+  box-sizing: border-box;
+  flex: 0 0 1.25rem;
+  border-right: 2px solid #c9a84c;
+  border-bottom: 2px solid #c9a84c;
+  transform: rotate(45deg);
+  margin-bottom: .35rem;
+  transition: transform .3s ease;
+}
+.blog-page .article section > details[open] > summary::after {
+  transform: rotate(-135deg);
+  margin-bottom: -.35rem;
+}
+.blog-page .article section > details p {
+  color: #aaa;
+  margin: 0;
+  padding: 0 0 1.1rem;
+  font-size: .88rem;
+  line-height: 1.55;
+}
