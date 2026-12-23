@@ -1,0 +1,58 @@
+/* Shared interaction styles for the main site and catalog. */
+:root {
+  --motion-instant: 80ms;
+  --motion-fast: 150ms;
+  --motion-base: 220ms;
+  --motion-slow: 320ms;
+  --motion-enter: cubic-bezier(.22, 1, .36, 1);
+  --motion-exit: cubic-bezier(.55, 0, 1, .45);
+  --motion-move: cubic-bezier(.65, 0, .35, 1);
+}
+
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid #e8c96b !important;
+  outline-offset: 3px;
+}
+:is(.btn-shared, .btn-shared-solid, .filter-chip, .lightbox-nav, .lightbox-close, .faq-trigger, .js-mobile-nav-toggle) {
+  transition: transform var(--motion-fast) var(--motion-move), color var(--motion-fast) ease,
+    background-color var(--motion-fast) ease, border-color var(--motion-fast) ease,
+    box-shadow var(--motion-base) ease;
+}
+:where(.btn-shared, .btn-shared-solid, .filter-chip, .lightbox-close, .faq-trigger, .js-mobile-nav-toggle):active {
+  transform: scale(.97);
+}
+.lightbox-nav:active { transform: translateY(-50%) scale(.97); }
+.lightbox-overlay {
+  transition: opacity var(--motion-fast) var(--motion-exit), visibility var(--motion-fast);
+}
+.lightbox-overlay.is-open {
+  transition: opacity var(--motion-base) var(--motion-enter), visibility var(--motion-base);
+}
+.lightbox-overlay img {
+  transform: scale(.98);
+  transition: transform var(--motion-base) var(--motion-enter);
+}
+.lightbox-overlay.is-open img { transform: scale(1); }
+#mobile-menu { transform-origin: top center; }
+#mobile-menu {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity var(--motion-base) var(--motion-enter), transform var(--motion-base) var(--motion-enter);
+}
+@starting-style {
+  #mobile-menu { opacity: 0; transform: translateY(-6px); }
+}
+.modal-glass-shell { transform-origin: center; }
+.fade-in:has(.modal-glass-shell) { animation-duration: var(--motion-base); }
+#preloader.fade-out { transition-duration: var(--motion-slow); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  #preloader { display: none !important; }
+  .rv-up, .rv-scale, .rv-left, .rv-right { opacity: 1 !important; transform: none !important; }
+}
