@@ -65,3 +65,72 @@
   .blog-page .article { margin: 28px auto; }
   .catalog-reading { margin: 20px 12px; }
 }
+.blog-page .card-art, .catalog-guide-art, .blog-page .diagram-art {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at center, #34382c, #22231d 75%);
+  border: 1px solid #49422f;
+  border-radius: 12px;
+}
+.blog-page .card-art { width: 100%; height: 100px; margin-bottom: 16px; }
+.blog-page .card-art img, .catalog-guide-art img, .blog-page .diagram-art img { width: 100px; height: auto; }
+.blog-page .guide-figure {
+  margin: 30px 0;
+  padding: clamp(16px, 3vw, 25px);
+  border: 1px solid #51452c;
+  border-radius: 18px;
+  background: #211f19;
+}
+.blog-page .guide-figure figcaption { color: #e8c879; font-weight: 750; margin-bottom: 14px; }
+.blog-page .guide-figure ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.blog-page .guide-figure li { display: flex; flex-direction: column; gap: 4px; font-size: .92rem; }
+.blog-page .guide-figure li strong { color: #f5f2e9; }
+.blog-page .diagram-art { height: 90px; margin-bottom: 4px; }
+.blog-page .wide-diagram { display: block; width: 100%; height: auto; margin: 0 0 16px; border-radius: 10px; background: #191a16; }
+.catalog-reading { scroll-margin-top: 100px; padding: clamp(18px, 3vw, 32px); }
+.catalog-guide-heading span { color: #e8c879; font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 750; }
+.catalog-guide-heading h2 { font-weight: 750; line-height: 1.2; margin: 8px 0; }
+.catalog-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid #51452c;
+  border-radius: 14px;
+  background: #191a16;
+  margin: 18px 0 24px;
+  overflow: hidden;
+}
+.catalog-steps > div { display: flex; align-items: center; gap: 8px; padding: 12px; }
+.catalog-steps > div + div { border-left: 1px solid #51452c; }
+.catalog-steps img { width: 66px; height: auto; flex: 0 0 auto; }
+.catalog-steps b, .catalog-steps small { display: block; }
+.catalog-steps small { color: #c6c1b4; font-size: .78rem; }
+.catalog-guide-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.catalog-guide-card { display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 1px solid #49422f; border-radius: 14px; background: #191a16; }
+.catalog-guide-art { height: 78px; }
+.catalog-guide-art img { width: 88px; }
+.catalog-guide-card h3 { font-weight: 750; font-size: 1.08rem; line-height: 1.25; }
+.catalog-guide-card p { color: #d3cebf; font-size: .9rem; line-height: 1.5; margin: 0; }
+.catalog-guide-card a { margin-top: auto; font-size: .9rem; font-weight: 700; }
+.catalog-guide-all { display: inline-block; margin-top: 18px; }
+.catalog-guide-jump { color: #e8c879; text-decoration: underline; text-underline-offset: 3px; white-space: normal; }
+@media (max-width: 900px) {
+  .catalog-guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 650px) {
+  .catalog-steps { grid-template-columns: 1fr; }
+  .catalog-steps > div + div { border-left: 0; border-top: 1px solid #51452c; }
+  .blog-page .guide-figure ul { grid-template-columns: 1fr; }
+  .blog-page .guide-figure li { display: grid; grid-template-columns: 66px 1fr; column-gap: 12px; }
+  .blog-page .diagram-art { grid-row: span 2; height: 58px; margin: 0; }
+  .blog-page .diagram-art img { width: 62px; }
+}
+@media (max-width: 480px) {
+  .catalog-guide-grid { grid-template-columns: 1fr; }
+}

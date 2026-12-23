@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 120">
+<g font-family="Arial,sans-serif" font-size="15" fill="#f5f2e9">
+<text x="20" y="23">Относительная влажность</text></g>
+<rect x="20" y="40" width="600" height="18" rx="9" fill="#51452c"/>
+<rect x="200" y="40" width="120" height="18" rx="8" fill="#75c8bd"/>
+<g stroke="#c6c1b4" stroke-width="1"><path d="M200 62v9m120-9v9m60-9v9"/></g>
+<g font-family="Arial,sans-serif" font-size="14" fill="#c6c1b4">
+<text x="182" y="90">30%</text><text x="303" y="90">50%</text><text x="363" y="90">60%</text>
+<text x="20" y="112" fill="#75c8bd">30–50% — желательный диапазон по EPA</text></g></svg>

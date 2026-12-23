@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 205">
+<g font-family="Arial,sans-serif" font-size="15" fill="#e8c879">
+<text x="20" y="24">Открытая студия</text><text x="330" y="24">Отдельные комнаты</text></g>
+<g fill="#282d29" stroke="#e8c879" stroke-width="2.5">
+<rect x="20" y="38" width="290" height="145" rx="4"/><rect x="330" y="38" width="290" height="145" rx="4"/>
+<path d="M473 38v60m0 32v53"/><path d="M473 98l-25 27" stroke-dasharray="4 4"/>
+<rect x="38" y="49" width="58" height="13" rx="4" fill="#46514a"/>
+<rect x="345" y="49" width="58" height="13" rx="4" fill="#46514a"/>
+<rect x="242" y="134" width="48" height="30" rx="5" fill="#343a36"/>
+<rect x="548" y="124" width="52" height="40" rx="5" fill="#343a36"/></g>
+<g fill="none" stroke="#75c8bd" stroke-width="3" stroke-linecap="round">
+<path d="M54 70q10 40 60 43l-8-7m8 7-10 5M72 70q38 25 103 20l-9-5m9 5-8 7M394 70q12 37 47 43l-7-8m7 8-11 4"/>
+</g><g font-family="Arial,sans-serif" font-size="13" fill="#c6c1b4">
+<text x="182" y="65">Прохлада</text><text x="494" y="82">Спальня</text><text x="490" y="102">За дверью</text><text x="490" y="118">прохлада слабее</text></g></svg>
