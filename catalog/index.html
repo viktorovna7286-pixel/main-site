@@ -1218,7 +1218,7 @@
         }
     </style>
     <link rel="stylesheet" href="/assets/motion.css?v=1">
-<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/editorial-v4.css">
 </head>
 <body>
     <!-- Данные каталога: catalog-data.json -->
@@ -1456,6 +1456,19 @@
                 setSelectedBtu(target || rows[0] || null);
             };
 
+            useEffect(() => {
+                if (!products.length) return;
+                const id = Number(new URLSearchParams(window.location.search).get('product'));
+                if (!id) return;
+                const product = products.find((item) => Number(item.id) === id);
+                if (product) {
+                    openProduct(product);
+                    const size = Number(new URLSearchParams(window.location.search).get('size'));
+                    const row = product.btuData.find((item) => Number(item.btu) === size);
+                    if (row) setSelectedBtu(row);
+                }
+            }, [products]);
+
             const modalGallery = selectedProduct ? productImages(selectedProduct) : [];
             const modalGalleryIndex = modalGallery.length
                 ? Math.min(galleryIndex, modalGallery.length - 1)
@@ -1624,9 +1637,6 @@
                             )}
                             {!catalogLoading && !catalogError && (
                                 <div className="mb-10 space-y-4">
-                                    <p className="text-center text-gray-400 text-xs sm:text-sm font-main leading-relaxed px-1">
-                                        Поможем подобрать модель под ваш запрос или выбрать подходящий вариант из актуального наличия в каталоге. <a className="catalog-guide-jump" href="#catalog-guide">Короткие ответы на вопросы</a>
-                                    </p>
                                     <div className="flex gap-2 overflow-x-auto no-scrollbar py-1">
                                         {SEGMENT_FILTER_IDS.map((id) => (
                                             <button type="button" key={id} onClick={() => setSegmentFilter(id)} className={`filter-chip shrink-0 px-4 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-title uppercase tracking-widest transition-all ${segmentFilter === id ? 'filter-chip-selected' : 'filter-chip-default'}`}>{CATALOG_LABELS.segment[id]}</button>
@@ -1843,27 +1853,8 @@
                     )}
 
                     {activeTab === 'catalog' && (<section className="catalog-reading" id="catalog-guide" aria-labelledby="catalog-reading-title">
-  <div className="catalog-guide-heading"><span>Для покупателя</span><h2 id="catalog-reading-title">Помощь с выбором кондиционера</h2>
-  <p>Короткие ответы на вопросы, которые возникают перед покупкой.</p></div>
-  <div className="catalog-steps" aria-label="Три шага подбора">
-    <div><img src="/assets/guide/room.svg" alt="" /><span><b>1. Расскажите о квартире</b><small>Площадь, комнаты и окна</small></span></div>
-    <div><img src="/assets/guide/unit.svg" alt="" /><span><b>2. Выберите модель</b><small>Прохлада, шум и бюджет</small></span></div>
-    <div><img src="/assets/guide/tools.svg" alt="" /><span><b>3. Уточните монтаж</b><small>Место установки и цена</small></span></div>
-  </div>
-  <div className="catalog-guide-grid"><article className="catalog-guide-card">
-  <div className="catalog-guide-art"><img src="/assets/guide/room.svg" alt="" width="120" height="90" loading="lazy" /></div>
-  <h3>Какой кондиционер для 40 м²?</h3><p>Для студии часто хватает одного блока. Если спальня закрывается, прохлада туда может не доходить. При подборе учитывайте окна и число комнат.</p><a href="/blog/kondicioner-dlya-40-metrov/" aria-label="Подробнее — Какой кондиционер для 40 м²?">Подробнее</a>
-</article><article className="catalog-guide-card">
-  <div className="catalog-guide-art"><img src="/assets/guide/unit.svg" alt="" width="120" height="90" loading="lazy" /></div>
-  <h3>Сколько стоит с установкой?</h3><p>К цене модели прибавьте монтаж. Базовая установка на нашем сайте — от 10 000 ₽. Точную сумму уточним по фото места и фасада.</p><a href="/blog/stoimost-kondicionera-s-ustanovkoy/" aria-label="Подробнее — Сколько стоит с установкой?">Подробнее</a>
-</article><article className="catalog-guide-card">
-  <div className="catalog-guide-art"><img src="/assets/guide/drop.svg" alt="" width="120" height="90" loading="lazy" /></div>
-  <h3>Что делать, если дома сыро?</h3><p>Измерьте влажность и проверьте, нет ли протечек. В жару кондиционер может подсушить воздух. Если дома прохладно, рассмотрите осушитель.</p><a href="/blog/osushitel-ili-kondicioner/" aria-label="Подробнее — Что делать, если дома сыро?">Подробнее</a>
-</article><article className="catalog-guide-card">
-  <div className="catalog-guide-art"><img src="/assets/guide/energy.svg" alt="" width="120" height="90" loading="lazy" /></div>
-  <h3>Стоит ли брать инвертор?</h3><p>Инвертор плавно меняет мощность. Для ежедневной работы сравните расход и шум моделей. При редком использовании учитывайте разницу в цене.</p><a href="/blog/inverter-ili-obychnyy/" aria-label="Подробнее — Стоит ли брать инвертор?">Подробнее</a>
-</article></div>
-  <a className="catalog-guide-all" href="/blog/">Все статьи блога</a>
+<div className="catalog-guide-heading"><span>Для покупателя</span><h2 id="catalog-reading-title">Помощь с выбором кондиционера</h2></div>
+<div className="catalog-photo-grid"><article className="catalog-photo-card"><a href="/blog/kondicioner-dlya-40-metrov/"><img src="/assets/cases/indoor/indoor-1469.webp" alt="Кондиционер в комнате у окна" loading="lazy" /></a><div><h3>Какой кондиционер для 40 м²?</h3><p>Подберём мощность с учётом комнат и солнечных окон.</p><a href="/blog/kondicioner-dlya-40-metrov/">Читать подробнее</a></div></article><article className="catalog-photo-card"><a href="/blog/stoimost-kondicionera-s-ustanovkoy/"><img src="/assets/cases/indoor/indoor-0243.webp" alt="Установленный настенный кондиционер" loading="lazy" /></a><div><h3>Сколько стоит с установкой?</h3><p>Базовый монтаж у нас от 10 000 ₽. Рассчитаем итог для вашей квартиры.</p><a href="/blog/stoimost-kondicionera-s-ustanovkoy/">Читать подробнее</a></div></article><article className="catalog-photo-card"><a href="/blog/osushitel-ili-kondicioner/"><img src="/assets/editorial/humidity.webp" alt="Конденсат на окне и гигрометр" loading="lazy" /></a><div><h3>Что делать, если дома сыро?</h3><p>При охлаждении кондиционер удаляет часть влаги из воздуха. Поможем выбрать подходящий вариант.</p><a href="/blog/osushitel-ili-kondicioner/">Читать подробнее</a></div></article><article className="catalog-photo-card"><a href="/blog/inverter-ili-obychnyy/"><img src="/assets/cases/indoor/indoor-0278.webp" alt="Настенный кондиционер в интерьере" loading="lazy" /></a><div><h3>Стоит ли брать инвертор?</h3><p>Сравним модели по цене, шуму и расходу энергии.</p><a href="/blog/inverter-ili-obychnyy/">Читать подробнее</a></div></article></div><a className="catalog-guide-all" href="/blog/">Все статьи блога</a>
 </section>)}
                     <footer className="site-footer mt-auto py-10 sm:py-12 border-t border-gray-800 pb-[max(2.75rem,calc(env(safe-area-inset-bottom,0)+1.75rem))]">
                         <div className="container mx-auto px-4 sm:px-6 flex flex-col md:flex-row justify-between items-center gap-5 sm:gap-6 text-center md:text-left">
