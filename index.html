@@ -802,21 +802,32 @@
             text-shadow: 0 0 18px rgba(201, 168, 76, 0.38);
         }
         @media (max-width: 639px) {
+            .price-edit-table {
+                font-size: 0.83rem;
+            }
+            .price-edit-table th,
+            .price-edit-table td {
+                padding: 0.7rem 0.25rem 0.7rem 0;
+                vertical-align: middle;
+            }
+            .price-edit-table th {
+                font-size: 0.62rem;
+                letter-spacing: 0.06em;
+                color: #a6a6a6;
+            }
+            .price-edit-table td:last-child,
+            .price-edit-table th:last-child {
+                padding-right: 0;
+            }
+            .price-edit-table td:nth-child(2):not(:last-child) {
+                white-space: nowrap;
+            }
             .price-line-2 {
                 grid-template-columns: 1fr;
                 gap: 0.25rem;
             }
             .price-line-2 .font-numbers-bold {
                 justify-self: start;
-            }
-            .price-edit-table th,
-            .price-edit-table td {
-                display: block;
-                text-align: left !important;
-                white-space: normal;
-            }
-            .price-edit-table thead {
-                display: none;
             }
         }
         @media (max-width: 480px) {
