@@ -69,7 +69,8 @@ function leads_keyboard(string $id): string {
     ]], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
 }
 function leads_message(array $lead): string {
-    $lines = ['Новая заявка · 8848 ВЕРШИНА', '№ ' . leads_ref($lead), 'Имя: ' . $lead['name'], 'Телефон: ' . $lead['phone']];
+    $title = !empty($lead['product']) ? 'Заявка на выбранный кондиционер' : 'Новая заявка';
+    $lines = [$title . ' · 8848 ВЕРШИНА', '№ ' . leads_ref($lead), 'Имя: ' . $lead['name'], 'Телефон: ' . $lead['phone']];
     foreach (['service' => 'Услуга', 'product' => 'Кондиционер', 'region' => 'Территория', 'address' => 'Адрес', 'area' => 'Площадь, м²', 'channel' => 'Способ связи', 'task' => 'О проекте'] as $key => $label) {
         if (!empty($lead[$key])) $lines[] = $label . ': ' . $lead[$key];
     }
@@ -128,6 +129,7 @@ function leads_validate(array $input): array {
         $out['attribution'][$key] = function_exists('mb_substr') ? mb_substr($value, 0, 250, 'UTF-8') : substr($value, 0, 250);
     }
     $out['product'] = '';
+    $out['type'] = 'general';
     foreach (['product_id', 'btu'] as $field) if (isset($input[$field]) && !is_scalar($input[$field])) throw new InvalidArgumentException('Проверьте выбранную модель.');
     if (!empty($input['product_id'])) {
         $products = leads_read(__DIR__ . '/catalog/catalog-data.json');
@@ -137,7 +139,12 @@ function leads_validate(array $input): array {
             foreach ($product['btuData'] ?? [] as $row) {
                 if ((string)$row['btu'] === (string)($input['btu'] ?? '')) $out['product'] .= ' · ' . $row['btu'] . ' BTU · ' . number_format((float)$row['price'], 0, '.', ' ') . ' ₽';
             }
+            $out['type'] = 'catalog';
+            $out['product_id'] = (string)$product['id'];
+            $out['btu'] = (string)($input['btu'] ?? '');
+            break;
         }
+        if ($out['type'] !== 'catalog') throw new InvalidArgumentException('Выбранная модель не найдена. Вернитесь в каталог.');
     }
     return $out;
 }

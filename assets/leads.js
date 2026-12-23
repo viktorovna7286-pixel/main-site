@@ -43,7 +43,17 @@
     });
     var productLabel = params.get('product_label');
     var productSummary = document.getElementById('lead-product-summary');
-    if (productLabel && productSummary) { productSummary.textContent = 'Заявка на ' + productLabel.slice(0, 180); productSummary.hidden = false; }
+    if (params.get('product_id') && productLabel && productSummary) {
+        productSummary.textContent = 'Выбранный кондиционер: ' + productLabel.slice(0, 180);
+        productSummary.hidden = false;
+        var title = document.getElementById('lead-form-title');
+        if (title) title.textContent = 'Заявка на кондиционер';
+        if (location.hash === '#request') {
+            var scrollToRequest = function () { document.getElementById('request').scrollIntoView({ behavior: 'instant', block: 'start' }); };
+            requestAnimationFrame(scrollToRequest);
+            if (document.readyState !== 'complete') window.addEventListener('load', scrollToRequest, { once: true });
+        }
+    }
     if (params.get('product_id')) form.elements.service.value = 'Подбор и продажа кондиционера';
     function show(text, success) {
         hint.textContent = text;
@@ -73,6 +83,7 @@
             show('Спасибо! Заявка № ' + result.id + ' принята. Мы свяжемся с вами.', true);
             form.reset(); requestId = newRequestId();
             ['product_id', 'btu'].forEach(function (key) { form.elements[key].value = params.get(key) || ''; });
+            if (params.get('product_id')) form.elements.service.value = 'Подбор и продажа кондиционера';
         } catch (error) {
             show(error.name === 'AbortError' ? 'Ответ задерживается. Повторите отправку — заявка не продублируется.' : error.message || 'Нет соединения. Повторите отправку или позвоните: +7 999 636-86-98.', false);
         } finally {

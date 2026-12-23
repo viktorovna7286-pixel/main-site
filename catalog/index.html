@@ -1759,13 +1759,13 @@
                                                         <button type="button" className="modal-hero-arrow modal-hero-arrow--next" onClick={(e) => { e.stopPropagation(); setGalleryIndex((i) => (i + 1) % modalGallery.length); }} aria-label="Следующее фото">›</button>
                                                     </>
                                                 )}
-                                                <div className="modal-photo-canvas">
+                                                <button type="button" className="modal-photo-canvas cursor-zoom-in border-0 bg-transparent p-0" aria-label="Увеличить фото товара" onClick={(e) => { e.stopPropagation(); setImageViewerOpen(true); }}>
                                                     <img
                                                         src={modalHeroSrc}
                                                         alt=""
                                                         className={'modal-hero-img' + (modalHeroIsRemote ? ' modal-hero-img--remote' : '')}
                                                     />
-                                                </div>
+                                                </button>
                                             </div>
                                             {modalGallery.length > 1 && (
                                                 <div className="flex flex-row xl:flex-col gap-2 justify-center xl:justify-start shrink-0 overflow-x-auto xl:overflow-y-auto no-scrollbar xl:max-h-[min(52vh,560px)] xl:w-[4.5rem] pb-1 xl:pb-0">
@@ -1773,6 +1773,8 @@
                                                         <button
                                                             type="button"
                                                             key={idx}
+                                                            aria-label={'Фото ' + (idx + 1)}
+                                                            aria-pressed={modalGalleryIndex === idx}
                                                             onClick={(e) => { e.stopPropagation(); setGalleryIndex(idx); }}
                                                             className={'modal-gallery-thumb shrink-0 border-2 transition-all ' + (modalGalleryIndex === idx ? 'border-yellow-500' : 'border-gray-200 hover:border-gray-400')}
                                                         >
