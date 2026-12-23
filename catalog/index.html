@@ -1218,6 +1218,7 @@
         }
     </style>
     <link rel="stylesheet" href="/assets/motion.css?v=1">
+<link rel="stylesheet" href="/assets/blog.css">
 </head>
 <body>
     <!-- Данные каталога: catalog-data.json -->
@@ -1494,6 +1495,7 @@
                                 </button>
                                 <a href="/#pricing" className="header-nav-hover">Прайс</a>
                                 <a href="/#services" className="header-nav-hover">Услуги</a>
+                                <a href="/blog/" className="header-nav-hover">Блог</a>
                                 <a href="/#contacts" className="header-nav-hover">Контакты</a>
                             </nav>
                             <button
@@ -1535,6 +1537,7 @@
                                 </button>
                                 <a href="/#pricing" className="py-1 header-nav-hover" onClick={closeMobile}>Прайс</a>
                                 <a href="/#services" className="py-1 header-nav-hover" onClick={closeMobile}>Услуги</a>
+                                <a href="/blog/" className="py-1 header-nav-hover" onClick={closeMobile}>Блог</a>
                                 <a href="/#contacts" className="py-1 header-nav-hover" onClick={closeMobile}>Контакты</a>
                             </div>
                         )}
@@ -1839,6 +1842,17 @@
                         </div>
                     )}
 
+                    <section className="catalog-reading" aria-labelledby="catalog-reading-title">
+                        <h2 id="catalog-reading-title">Помощь с выбором кондиционера</h2>
+                        <p>Ответы на вопросы перед покупкой и установкой.</p>
+                        <ul>
+                          <li><a href="/blog/kondicioner-dlya-40-metrov/">Как выбрать кондиционер для квартиры 40 м²</a></li>
+                          <li><a href="/blog/stoimost-kondicionera-s-ustanovkoy/">Сколько стоит кондиционер с установкой</a></li>
+                          <li><a href="/blog/inverter-ili-obychnyy/">Инверторный или обычный кондиционер</a></li>
+                          <li><a href="/blog/osushitel-ili-kondicioner/">Осушитель или кондиционер при высокой влажности</a></li>
+                        </ul>
+                        <p className="mt-4"><a href="/blog/">Все статьи блога</a></p>
+                    </section>
                     <footer className="site-footer mt-auto py-10 sm:py-12 border-t border-gray-800 pb-[max(2.75rem,calc(env(safe-area-inset-bottom,0)+1.75rem))]">
                         <div className="container mx-auto px-4 sm:px-6 flex flex-col md:flex-row justify-between items-center gap-5 sm:gap-6 text-center md:text-left">
                             <div className="text-sm text-gray-500 uppercase tracking-widest">© 2026 8848 ВЕРШИНА</div>
